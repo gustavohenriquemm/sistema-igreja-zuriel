@@ -1,6 +1,6 @@
 import { icon } from '../components/icons.js?v=20261001-1';
 import { SUNDAY_SCHOOL_LESSONS, isLessonReleased } from '../data/sundaySchoolLessons.js?v=20261007-1';
-import { SUNDAY_SCHOOL_CONTENT } from '../data/sundaySchoolContent.js?v=20261011-1';
+import { SUNDAY_SCHOOL_CONTENT } from '../data/sundaySchoolContent.js?v=20261018-1';
 
 export function renderLessonPage(root, navigate, route = 'lesson:1') {
   const number = Number(String(route).match(/lesson:(\d+)/)?.[1] || 1);
@@ -34,8 +34,12 @@ export function renderLessonPage(root, navigate, route = 'lesson:1') {
         <section class="lesson-reader-box lesson-objectives"><h2>${icon('award')} Objetivos da lição</h2><ul>${content.objectives.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>
         <section class="lesson-reader-box"><h2>Introdução</h2><p>${escapeHtml(content.introduction)}</p></section>
         <blockquote class="lesson-key-point"><strong>Ponto-chave</strong><span>${escapeHtml(content.keyPoint)}</span></blockquote>
+        ${content.prayerMoment ? `<section class="lesson-reader-box lesson-prayer-moment"><h2>${icon('heart')} Momento de oração</h2><p>${escapeHtml(content.prayerMoment)}</p></section>` : ''}
+        ${content.reflection ? `<blockquote class="lesson-reflection"><strong>Refletindo</strong><span>${escapeHtml(content.reflection)}</span></blockquote>` : ''}
         <div class="lesson-reader-sections">${content.sections.map(renderSection).join('')}</div>
         ${content.conclusion ? `<section class="lesson-reader-box lesson-conclusion"><h2>Conclusão</h2><p>${escapeHtml(content.conclusion)}</p></section>` : ''}
+        ${content.educatorSubsidy ? `<section class="lesson-reader-box lesson-educator-subsidy"><h2>Subsídio para o educador</h2><p>${escapeHtml(content.educatorSubsidy)}</p></section>` : ''}
+        ${content.complementing ? `<section class="lesson-reader-box lesson-complementing"><h2>Complementando</h2><p>${escapeHtml(content.complementing)}</p></section>` : ''}
         ${content.learned ? `<section class="lesson-reader-box lesson-learned"><h2>${icon('award')} Eu aprendi que</h2><p>${escapeHtml(content.learned)}</p></section>` : ''}
       </article>
       <p class="lesson-reader-source">Conteúdo transcrito e organizado a partir da revista enviada para a Escola Bíblica. O devocional e a pergunta da lição ficam disponíveis no mesmo fluxo.</p>

@@ -5344,6 +5344,12 @@ body {
 .lesson-key-point { display: grid; gap: 8px; margin: 0; padding: 20px 22px; border-left: 4px solid #9a6a35; border-radius: 0 15px 15px 0; background: #f0eadc; }
 .lesson-key-point strong { color: #8b5d2b; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 .lesson-key-point span { color: #5b3e38; font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; line-height: 1.55; }
+.lesson-reflection { display: grid; gap: 8px; margin: 0; padding: 20px 22px; border-radius: 16px; background: #f4efe5; }
+.lesson-reflection strong { color: #8b5d2b; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.lesson-reflection span { color: #5b3e38; font-family: Georgia, 'Times New Roman', serif; font-size: 1.02rem; line-height: 1.55; }
+.lesson-prayer-moment { background: #f8f1e4; }
+.lesson-educator-subsidy { background: #f8f5ef; }
+.lesson-complementing { background: #f2f6f1; }
 .lesson-reader-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .lesson-application { border-color: rgba(100, 135, 82, .25); background: #edf2e7; }
 .lesson-application h2 { color: #526d45; }
