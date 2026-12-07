@@ -7,9 +7,9 @@ let homeEventsUnsubscribe;
 export function renderHome(root, navigate) {
   const congressCards = [
     { route: 'mocidade', icon: icon('music'), title: 'Hinos', subtitle: 'Louvores' },
-    { route: 'shirt', icon: icon('shirt'), title: 'Camisa', subtitle: 'Modelo oficial' },
-    { route: 'calendar:2026-10-03', icon: icon('calendar'), title: 'Data', subtitle: '03 e 04/10' },
-    { route: 'bible:MAT:5:6', icon: icon('book'), title: 'Tema', subtitle: 'Mateus 5:6' },
+    { route: 'bible:ISA:9:6', icon: icon('book'), title: 'Natal', subtitle: 'Isaías 9:6' },
+    { route: 'calendar', icon: icon('calendar'), title: 'Agenda', subtitle: 'Dezembro' },
+    { route: 'ebd', icon: icon('book'), title: 'EBD', subtitle: 'Lições' },
   ];
   const cards = [
     { route: 'mocidade', image: '/img/mocidade-card.jpg?v=20260817-4', icon: icon('music'), titleTop: 'Hinos da', titleMain: 'MOCIDADE' },
@@ -20,8 +20,16 @@ export function renderHome(root, navigate) {
 
   root.innerHTML = `
     <section class="home-premium fade-in">
-      <button class="congress-hero" type="button" data-route="calendar" aria-label="Abrir informacoes do Congresso Zuriel">
-        <img src="img/congresso-banner.png?v=20260817-1" alt="Congresso Zuriel - Insaciaveis - Mateus 5:6" width="2200" height="1000" fetchpriority="high" decoding="async">
+      <button class="christmas-hero" type="button" data-route="calendar" aria-label="Abrir agenda de Natal da Mocidade Zuriel">
+        <div class="xmas-logo-frame">
+          <img src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Logo Oficial Mocidade Zuriel" fetchpriority="high" decoding="async">
+        </div>
+        <div class="xmas-hero-copy">
+          <span class="xmas-badge">✦ Edição de Natal • Dezembro</span>
+          <h2>Porque um menino nos nasceu…</h2>
+          <p>Pasta oficial da <strong>Mocidade Zuriel</strong> — louvores, Bíblia, Harpa e nossa agenda especial de fim de ano.</p>
+          <span class="xmas-verse-pill">Isaías 9:6 • Ver programação →</span>
+        </div>
       </button>
 
       <section class="congress-mini-grid" aria-label="Informacoes do congresso">

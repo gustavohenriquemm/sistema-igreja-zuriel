@@ -21,15 +21,27 @@ export function renderLayout(root, activeRoute, navigate) {
         <button class="icon-button top-icon" data-menu-toggle title="Menu" aria-label="Menu">
           ${icon('menu')}
         </button>
-        <button class="brand-title" data-route="home" title="Inicio">MOCIDADE ZURIEL</button>
+        <button class="brand-title topbar-brand-wrap" data-route="home" title="Inicio">
+          <img class="topbar-brand-logo" src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Mocidade Zuriel">
+          <span>MOCIDADE ZURIEL</span>
+        </button>
         <nav class="top-actions" aria-label="Navegacao principal">
           <button class="icon-button top-icon notice-button" data-notices title="Avisos">${icon('bell')}<span class="notice-badge hidden" data-notice-badge>0</span></button>
           <button class="icon-button admin-shortcut" data-route="admin" title="Painel administrativo">${icon('user')}</button>
         </nav>
       </header>
+      <div class="christmas-lights" aria-hidden="true">
+        ${Array.from({ length: 18 }, (_, i) => `<span class="xmas-bulb ${['gold', 'red', 'green'][i % 3]}"></span>`).join('')}
+      </div>
       <div class="drawer-overlay hidden" data-drawer-overlay></div>
       <aside class="side-drawer" data-side-drawer>
-        <strong>Mocidade Zuriel</strong>
+        <div class="drawer-xmas-brand">
+          <img src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Mocidade Zuriel">
+          <div>
+            <strong>Mocidade Zuriel</strong>
+            <small>Edição de Natal</small>
+          </div>
+        </div>
         <button data-route="home">${icon('home')} Inicio</button>
         <button data-route="mocidade">${icon('music')} Hinos da Mocidade</button>
         <button data-route="harpa">${icon('harp')} Hinos da Harpa</button>

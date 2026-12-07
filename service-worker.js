@@ -1,12 +1,17 @@
 const CACHE_PREFIX = 'igreja-zuriel-';
-const CACHE_NAME = `${CACHE_PREFIX}v121`;
+const CACHE_NAME = `${CACHE_PREFIX}v122`;
 const APP_SHELL = [
   '/index.html',
   '/manifest.json',
-  '/css/style.css?v=20261018-1',
+  '/css/style.css?v=20261207-natal1',
   '/styles/app.css?v=20261018-1',
-  '/js/script.js?v=20261018-1',
-  '/src/app.js?v=20261018-1',
+  '/styles/christmas.css?v=20261207-natal1',
+  '/js/script.js?v=20261207-natal1',
+  '/src/app.js?v=20261207-natal1',
+  '/src/components/Layout.js?v=20261207-natal1',
+  '/src/pages/HomePage.js?v=20261207-natal1',
+  '/src/utils/christmasSnow.js?v=20261207-natal1',
+  '/img/logo-mocidade-zuriel.jpg?v=20261207-natal1',
   '/src/pages/SundaySchoolPage.js?v=20261007-1',
   '/src/pages/LessonPage.js?v=20261018-1',
   '/src/pages/QuizPage.js?v=20261018-1',
