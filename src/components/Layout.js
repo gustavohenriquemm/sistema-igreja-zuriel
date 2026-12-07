@@ -21,10 +21,7 @@ export function renderLayout(root, activeRoute, navigate) {
         <button class="icon-button top-icon" data-menu-toggle title="Menu" aria-label="Menu">
           ${icon('menu')}
         </button>
-        <button class="brand-title topbar-brand-wrap" data-route="home" title="Inicio">
-          <img class="topbar-brand-logo" src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Mocidade Zuriel">
-          <span>MOCIDADE ZURIEL</span>
-        </button>
+        <button class="brand-title" data-route="home" title="Inicio">MOCIDADE ZURIEL</button>
         <nav class="top-actions" aria-label="Navegacao principal">
           <button class="icon-button top-icon notice-button" data-notices title="Avisos">${icon('bell')}<span class="notice-badge hidden" data-notice-badge>0</span></button>
           <button class="icon-button admin-shortcut" data-route="admin" title="Painel administrativo">${icon('user')}</button>
