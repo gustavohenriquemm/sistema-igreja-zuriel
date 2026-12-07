@@ -6,6 +6,15 @@
 
 ---
 
+## Edição de Natal Luminosa com Banner "Feliz Natal" e Fundo Nevado Claro — 07/12/2026
+- **Como estava antes:** A primeira versão natalina ficou escura demais (fundo preto/vinho pesado) e o banner principal era apenas um degradê sem fotografia festiva.
+- **O que foi alterado:**
+  - `img/natal-banner-home.jpg` (novo): Gerado banner fotográfico luminoso de Natal em vermelho festivo, bokeh dourado, ramos de pinheiro, frutas vermelhas e bolas douradas.
+  - `img/natal-fundo.jpg` (novo): Gerada foto de fundo clara, nevada e iluminada (branco-creme com pinheiro nevado nos cantos e luzes douradas suaves).
+  - `styles/christmas.css` & `src/pages/HomePage.js`: Tema completamente clareado — topbar vermelho natalino vibrante, banner principal **"Feliz Natal!"** com a logo oficial da **Mocidade Zuriel** em destaque, mini-cards e eventos em branco fosco com bordas douradas e alto contraste, e neve com sombra suave em `christmasSnow.js`.
+  - `index.html`, `css/style.css`, `js/script.js`, `src/app.js` & `service-worker.js`: Atualizados para `v=20261207-natal2` e cache `igreja-zuriel-v124`.
+- **Verificação:** Deploy Vercel (`success`), conferência visual no computador e celular.
+
 ## Edição de Natal com Neve e Logo Oficial Mocidade Zuriel — 07/12/2026
 - **Como estava antes:** O site exibia o banner e atalhos do Congresso de Outubro (`congresso-banner.png`, `03 e 04/10`, `Mateus 5:6`), com fundo escuro simples sem neve nem ambientação natalina.
 - **O que foi alterado:**

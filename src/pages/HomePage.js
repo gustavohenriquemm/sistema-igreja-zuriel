@@ -25,9 +25,9 @@ export function renderHome(root, navigate) {
           <img src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Logo Oficial Mocidade Zuriel" fetchpriority="high" decoding="async">
         </div>
         <div class="xmas-hero-copy">
-          <span class="xmas-badge">✦ Edição de Natal • Dezembro</span>
-          <h2>Porque um menino nos nasceu…</h2>
-          <p>Pasta oficial da <strong>Mocidade Zuriel</strong> — louvores, Bíblia, Harpa e nossa agenda especial de fim de ano.</p>
+          <span class="xmas-badge">✦ Mocidade Zuriel • Dezembro</span>
+          <h2>Feliz Natal!</h2>
+          <p>Que a paz e a alegria de Cristo iluminem sua família. Acesse os louvores, a Bíblia e nossa programação de fim de ano.</p>
           <span class="xmas-verse-pill">Isaías 9:6 • Ver programação →</span>
         </div>
       </button>

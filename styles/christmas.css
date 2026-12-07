@@ -1,30 +1,32 @@
 /* ==========================================================================
-   EDIÇÃO DE NATAL — MOCIDADE ZURIEL (Dezembro 2026)
-   Paleta natalina elegante: carmesim profundo, verde pinheiro e dourado
-   mantendo 100% da logo oficial Mocidade Zuriel e leitura cristalina.
+   EDIÇÃO DE NATAL LUMINOSA — MOCIDADE ZURIEL (Dezembro 2026)
+   Visual claro, alegre e festivo: fundo nevado claro, banner de Feliz Natal
+   com pinheiro e bolas douradas, mantendo a logo oficial Mocidade Zuriel.
    ========================================================================== */
 
 :root,
 [data-theme="dark"] {
-  --xmas-red-deep: #2c070d;
-  --xmas-red: #7a1020;
-  --xmas-red-bright: #b91c2e;
-  --xmas-pine-deep: #0b2218;
-  --xmas-pine: #133c2a;
-  --xmas-gold: #f5c23b;
-  --xmas-gold-soft: #ffe28a;
-  --line: rgba(245, 194, 59, 0.28);
-  --brand: #f5c23b;
-  --brand-strong: #ffe28a;
-  --accent: #f5c23b;
+  --xmas-red: #b21b2c;
+  --xmas-red-deep: #8c1220;
+  --xmas-pine: #195439;
+  --xmas-gold: #d99b1e;
+  --xmas-gold-light: #ffe28a;
+  --line: rgba(178, 27, 44, 0.16);
+  --brand: #b21b2c;
+  --brand-strong: #d99b1e;
+  --accent: #d99b1e;
 }
 
 body {
   background:
-    radial-gradient(880px 520px at 14% 0%, rgba(138, 17, 36, 0.42), transparent 62%),
-    radial-gradient(760px 560px at 88% 12%, rgba(19, 68, 46, 0.38), transparent 60%),
-    radial-gradient(640px 480px at 50% 100%, rgba(245, 194, 59, 0.08), transparent 65%),
-    #0b0a0c !important;
+    url("../img/natal-fundo.jpg?v=20261207-natal2") center top / cover fixed no-repeat,
+    #fffaf2 !important;
+  color: #231417;
+}
+
+.main,
+.home-premium {
+  background: transparent !important;
 }
 
 #christmasSnowCanvas {
@@ -36,26 +38,22 @@ body {
   z-index: 90;
 }
 
-/* Topbar com acabamento natalino + luzinhas sutis */
+/* Topbar festiva em vermelho natalino luminoso */
 .topbar {
-  background: linear-gradient(90deg, rgba(28, 7, 12, 0.94), rgba(14, 24, 19, 0.94), rgba(28, 7, 12, 0.94)) !important;
-  border-bottom: 1px solid rgba(245, 194, 59, 0.32) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(90deg, #8e1322 0%, #b81d2e 50%, #8e1322 100%) !important;
+  border-bottom: 2px solid rgba(255, 224, 130, 0.65) !important;
+  box-shadow: 0 8px 24px rgba(140, 18, 32, 0.28);
 }
 
-.topbar-brand-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
+.topbar .icon-button,
+.topbar .brand-title {
+  color: #ffffff !important;
 }
 
-.topbar-brand-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  object-fit: cover;
-  border: 1.5px solid rgba(245, 194, 59, 0.55);
-  box-shadow: 0 0 14px rgba(245, 194, 59, 0.25);
+.topbar .admin-shortcut {
+  background: rgba(255, 226, 138, 0.22) !important;
+  border-color: rgba(255, 226, 138, 0.55) !important;
+  color: #fff6d6 !important;
 }
 
 /* Cordão delicado de luzes natalinas logo abaixo da topbar */
@@ -64,7 +62,7 @@ body {
   top: 70px;
   left: 0;
   right: 0;
-  height: 24px;
+  height: 22px;
   display: flex;
   justify-content: space-around;
   align-items: flex-start;
@@ -81,7 +79,7 @@ body {
   left: -2%;
   right: -2%;
   height: 6px;
-  border-bottom: 1.5px solid rgba(245, 194, 59, 0.25);
+  border-bottom: 1.5px solid rgba(140, 18, 32, 0.25);
   border-radius: 50%;
 }
 
@@ -102,74 +100,66 @@ body {
   width: 4px;
   height: 3px;
   border-radius: 1px;
-  background: #3d3326;
+  background: #5c4330;
 }
 
 .xmas-bulb.gold {
-  background: #ffd966;
-  box-shadow: 0 0 10px 2px rgba(255, 217, 102, 0.75);
+  background: #f5b82e;
+  box-shadow: 0 0 9px 2px rgba(245, 184, 46, 0.72);
 }
 
 .xmas-bulb.red {
-  background: #f04458;
-  box-shadow: 0 0 10px 2px rgba(240, 68, 88, 0.72);
+  background: #e1263c;
+  box-shadow: 0 0 9px 2px rgba(225, 38, 60, 0.65);
   animation-delay: 0.7s;
 }
 
 .xmas-bulb.green {
-  background: #34d399;
-  box-shadow: 0 0 10px 2px rgba(52, 211, 153, 0.68);
+  background: #1f8a5b;
+  box-shadow: 0 0 9px 2px rgba(31, 138, 91, 0.6);
   animation-delay: 1.4s;
 }
 
 @keyframes xmas-twinkle {
-  0%, 100% { opacity: 0.95; transform: scale(1); }
-  50% { opacity: 0.42; transform: scale(0.88); }
+  0%, 100% { opacity: 0.96; transform: scale(1); }
+  50% { opacity: 0.48; transform: scale(0.88); }
 }
 
-/* Hero Natalino da Mocidade Zuriel */
+/* Banner Principal "Feliz Natal" com fotografia natalina luminosa */
 .christmas-hero {
   position: relative;
   width: 100%;
-  border-radius: 26px;
-  padding: clamp(22px, 4vw, 38px) clamp(20px, 4vw, 36px);
+  min-height: clamp(230px, 32vw, 330px);
+  border-radius: 28px;
+  padding: clamp(24px, 4.2vw, 42px) clamp(22px, 4.2vw, 40px);
   overflow: hidden;
-  border: 1.5px solid rgba(245, 194, 59, 0.42);
+  border: 2px solid rgba(255, 224, 130, 0.78);
   background:
-    radial-gradient(520px 320px at 84% 18%, rgba(245, 194, 59, 0.22), transparent 62%),
-    radial-gradient(480px 340px at 12% 92%, rgba(22, 92, 61, 0.55), transparent 65%),
-    linear-gradient(135deg, #2d060e 0%, #680d1d 48%, #103223 100%);
+    linear-gradient(95deg, rgba(142, 18, 33, 0.86) 0%, rgba(176, 28, 45, 0.72) 48%, rgba(176, 28, 45, 0.14) 78%, rgba(255, 255, 255, 0) 100%),
+    url("../img/natal-banner-home.jpg?v=20261207-natal2") right center / cover no-repeat;
   box-shadow:
-    0 24px 55px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 230, 150, 0.24);
+    0 22px 48px -14px rgba(142, 18, 33, 0.34),
+    0 6px 18px rgba(0, 0, 0, 0.08);
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: clamp(18px, 3.5vw, 34px);
+  gap: clamp(18px, 3.2vw, 32px);
   text-align: left;
   color: #ffffff;
-  margin-top: 8px;
-}
-
-.christmas-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 76% 32%, rgba(255, 232, 163, 0.14), transparent 46%);
-  pointer-events: none;
+  margin-top: 10px;
 }
 
 .xmas-logo-frame {
   position: relative;
   z-index: 1;
-  width: clamp(112px, 22vw, 178px);
-  height: clamp(112px, 22vw, 178px);
+  width: clamp(104px, 20vw, 158px);
+  height: clamp(104px, 20vw, 158px);
   border-radius: 26px;
-  padding: 6px;
-  background: linear-gradient(145deg, rgba(255, 220, 115, 0.75), rgba(185, 28, 46, 0.65), rgba(20, 83, 55, 0.8));
+  padding: 5px;
+  background: linear-gradient(145deg, #ffe58f, #eab308, #fff5cc);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.55),
-    0 0 34px rgba(245, 194, 59, 0.28);
+    0 16px 34px rgba(84, 10, 19, 0.42),
+    0 0 26px rgba(255, 224, 130, 0.45);
   flex-shrink: 0;
 }
 
@@ -188,6 +178,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  max-width: 540px;
   min-width: 0;
 }
 
@@ -196,11 +187,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 217, 102, 0.14);
-  border: 1px solid rgba(255, 217, 102, 0.42);
-  color: #ffe28a;
+  background: rgba(255, 248, 224, 0.22);
+  border: 1px solid rgba(255, 232, 156, 0.65);
+  backdrop-filter: blur(6px);
+  color: #fff6d6;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -209,80 +201,122 @@ body {
 
 .xmas-hero-copy h2 {
   margin: 0;
-  font-size: clamp(1.35rem, 3.6vw, 2.15rem);
+  font-size: clamp(1.85rem, 4.8vw, 2.95rem);
   font-weight: 800;
-  line-height: 1.15;
-  color: #fff9ec;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  line-height: 1.08;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(96, 10, 20, 0.45);
 }
 
 .xmas-hero-copy p {
   margin: 0;
-  font-size: clamp(0.84rem, 2vw, 0.98rem);
-  color: rgba(255, 241, 214, 0.86);
-  line-height: 1.5;
+  font-size: clamp(0.88rem, 2.1vw, 1.02rem);
+  color: #fff7eb;
+  line-height: 1.48;
+  text-shadow: 0 2px 10px rgba(96, 10, 20, 0.35);
 }
 
 .xmas-verse-pill {
-  margin-top: 4px;
+  margin-top: 6px;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 14px;
-  border-radius: 12px;
-  background: rgba(11, 34, 24, 0.65);
-  border: 1px solid rgba(245, 194, 59, 0.34);
-  color: #ffe9a8;
-  font-size: 0.78rem;
-  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #9e1726;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(84, 10, 19, 0.28);
 }
 
-/* Mini cards com acabamento natalino e contraste cristalino */
+/* Mini cards claros, limpos e natalinos */
 .congress-mini-card {
-  background: linear-gradient(155deg, rgba(64, 12, 24, 0.96), rgba(16, 46, 33, 0.94)) !important;
-  border: 1px solid rgba(245, 194, 59, 0.4) !important;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.35) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 26px -10px rgba(142, 18, 33, 0.16) !important;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.congress-mini-card strong {
-  color: #fff9ec !important;
-}
-
-.congress-mini-card small {
+.congress-mini-card span {
+  background: linear-gradient(145deg, #b81d2e, #8c1220) !important;
   color: #ffe28a !important;
 }
 
+.congress-mini-card strong {
+  color: #6e101c !important;
+}
+
+.congress-mini-card small {
+  color: #1c5b3e !important;
+  font-weight: 700;
+}
+
 .congress-mini-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(245, 194, 59, 0.65) !important;
-  box-shadow: 0 16px 32px rgba(122, 16, 32, 0.35);
+  transform: translateY(-4px);
+  border-color: #d99b1e !important;
+  box-shadow: 0 18px 34px -12px rgba(142, 18, 33, 0.25) !important;
 }
 
-/* Quick cards + Event cards com detalhes dourado/natalino */
+/* Títulos e seções na Home clara */
+.quick-title h1,
+.events-heading h2 {
+  color: #7c1320 !important;
+}
+
+.quick-title span {
+  background: linear-gradient(180deg, #b81d2e, #d99b1e) !important;
+}
+
+.events-heading button {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #9e1726 !important;
+  border: 1px solid rgba(178, 27, 44, 0.24) !important;
+}
+
 .quick-card {
-  border: 1px solid rgba(245, 194, 59, 0.28) !important;
-}
-
-.quick-card:hover {
-  border-color: rgba(245, 194, 59, 0.62) !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.35) !important;
+  box-shadow: 0 16px 34px -16px rgba(120, 20, 32, 0.28) !important;
 }
 
 .event-card {
-  background: linear-gradient(155deg, rgba(28, 15, 19, 0.92), rgba(17, 29, 23, 0.9)) !important;
-  border: 1px solid rgba(245, 194, 59, 0.22) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.3) !important;
+  color: #2a171a !important;
+  box-shadow: 0 12px 26px -12px rgba(120, 20, 32, 0.14);
+}
+
+.event-card h3 {
+  color: #6e101c !important;
+}
+
+.event-card p,
+.event-card small {
+  color: #5c4246 !important;
 }
 
 .event-date {
-  background: linear-gradient(145deg, #8b1224, #4a0914) !important;
-  border: 1px solid rgba(245, 194, 59, 0.38);
+  background: linear-gradient(145deg, #b81d2e, #8c1220) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 224, 130, 0.55);
 }
 
-/* Drawer & Bottom Nav natalinos */
+/* Drawer & Bottom Nav festivos e luminosos */
 .side-drawer {
-  background: linear-gradient(175deg, #21070d 0%, #0e1e17 100%) !important;
-  border-right: 1px solid rgba(245, 194, 59, 0.25) !important;
+  background: linear-gradient(175deg, #fffdf9 0%, #fff4e6 100%) !important;
+  border-right: 1.5px solid rgba(217, 155, 30, 0.32) !important;
+  color: #6e101c !important;
+}
+
+.side-drawer button {
+  color: #4f161e !important;
+}
+
+.side-drawer button:hover {
+  background: rgba(178, 27, 44, 0.08) !important;
+  color: #9e1726 !important;
 }
 
 .drawer-xmas-brand {
@@ -291,7 +325,7 @@ body {
   gap: 11px;
   padding-bottom: 14px;
   margin-bottom: 8px;
-  border-bottom: 1px solid rgba(245, 194, 59, 0.22);
+  border-bottom: 1px solid rgba(178, 27, 44, 0.18);
 }
 
 .drawer-xmas-brand img {
@@ -299,27 +333,43 @@ body {
   height: 46px;
   border-radius: 12px;
   object-fit: cover;
-  border: 1.5px solid rgba(245, 194, 59, 0.55);
+  border: 2px solid #d99b1e;
+}
+
+.drawer-xmas-brand strong {
+  color: #7c1320 !important;
 }
 
 .drawer-xmas-brand small {
   display: block;
-  color: #ffe28a;
+  color: #195439;
   font-size: 0.72rem;
   font-weight: 700;
 }
 
 .bottom-nav {
-  background: linear-gradient(90deg, rgba(26, 7, 12, 0.96), rgba(14, 24, 19, 0.96)) !important;
-  border-top: 1px solid rgba(245, 194, 59, 0.26) !important;
+  background: rgba(255, 252, 247, 0.96) !important;
+  border-top: 1.5px solid rgba(217, 155, 30, 0.32) !important;
+  box-shadow: 0 -8px 24px rgba(140, 18, 32, 0.1);
 }
 
-@media (max-width: 600px) {
+.bottom-nav button {
+  color: #6c4d52 !important;
+}
+
+.bottom-nav button.active {
+  color: #b21b2c !important;
+}
+
+@media (max-width: 640px) {
   .christmas-hero {
     grid-template-columns: 1fr;
     text-align: center;
     justify-items: center;
-    padding: 24px 18px;
+    padding: 26px 18px;
+    background:
+      linear-gradient(180deg, rgba(142, 18, 33, 0.84) 0%, rgba(176, 28, 45, 0.72) 60%, rgba(142, 18, 33, 0.58) 100%),
+      url("../img/natal-banner-home.jpg?v=20261207-natal2") right center / cover no-repeat;
   }
   .xmas-hero-copy {
     align-items: center;

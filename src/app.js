@@ -1,5 +1,5 @@
 import { renderLayout } from './components/Layout.js?v=20261207-natal1';
-import { renderHome } from './pages/HomePage.js?v=20261207-natal1';
+import { renderHome } from './pages/HomePage.js?v=20261207-natal2';
 import { renderBible } from './pages/BiblePage.js?v=20260824-6';
 import { renderHymnal } from './pages/HymnalPage.js?v=20260926-1';
 import { renderCalendar } from './pages/CalendarPage.js?v=20260920-1';
@@ -11,7 +11,7 @@ import { renderQuiz } from './pages/QuizPage.js?v=20261018-1';
 import { initTheme } from './hooks/useTheme.js';
 import { registerServiceWorker } from './utils/pwa.js?v=20260713-3';
 import { initializeNotifications } from './services/notificationService.js?v=20260713-19';
-import { initChristmasSnow } from './utils/christmasSnow.js?v=20261207-natal1';
+import { initChristmasSnow } from './utils/christmasSnow.js?v=20261207-natal2';
 
 const routes = {
   home: renderHome,

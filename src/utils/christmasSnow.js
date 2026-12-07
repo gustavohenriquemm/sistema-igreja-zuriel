@@ -63,8 +63,10 @@ export function initChristmasSnow() {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fillStyle = f.gold
-        ? `rgba(255, 224, 130, ${f.alpha * 0.85})`
-        : `rgba(255, 255, 255, ${f.alpha})`;
+        ? `rgba(217, 155, 30, ${f.alpha * 0.78})`
+        : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.15)})`;
+      ctx.shadowColor = 'rgba(140, 18, 32, 0.22)';
+      ctx.shadowBlur = 4;
       ctx.fill();
     }
 
