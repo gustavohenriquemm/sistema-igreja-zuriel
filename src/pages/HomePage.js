@@ -12,10 +12,10 @@ export function renderHome(root, navigate) {
     { route: 'ebd', icon: icon('book'), title: 'EBD', subtitle: 'Lições' },
   ];
   const cards = [
-    { route: 'mocidade', image: '/img/mocidade-card.jpg?v=20260817-4', icon: icon('music'), titleTop: 'Hinos da', titleMain: 'MOCIDADE' },
-    { combined: true, image: '/img/biblia-card.jpg?v=20260817-4', icon: icon('book'), titleTop: 'B&iacute;blia Sagrada', titleMain: 'HARPA CRIST&Atilde;' },
-    { route: 'ebd', image: '/img/escola-dominical-card.jpg?v=20260817-4', icon: icon('book'), titleTop: 'Escola B&iacute;blica', titleMain: 'DOMINICAL' },
-    { route: 'calendar', image: '/img/calendario-card.jpg?v=20260817-4', icon: icon('calendar'), titleTop: 'Calend&aacute;rio', titleMain: 'ZURIEL' },
+    { route: 'mocidade', image: '/img/natal-card-mocidade.jpg?v=20261207-natal3', icon: icon('music'), titleTop: 'Hinos da', titleMain: 'MOCIDADE' },
+    { combined: true, image: '/img/natal-card-biblia.jpg?v=20261207-natal3', icon: icon('book'), titleTop: 'B&iacute;blia Sagrada', titleMain: 'HARPA CRIST&Atilde;' },
+    { route: 'ebd', image: '/img/natal-card-ebd.jpg?v=20261207-natal3', icon: icon('book'), titleTop: 'Escola B&iacute;blica', titleMain: 'DOMINICAL' },
+    { route: 'calendar', image: '/img/natal-card-calendario.jpg?v=20261207-natal3', icon: icon('calendar'), titleTop: 'Calend&aacute;rio', titleMain: 'ZURIEL' },
   ];
 
   root.innerHTML = `

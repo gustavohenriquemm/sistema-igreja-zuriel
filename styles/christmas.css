@@ -276,9 +276,136 @@ body {
   border: 1px solid rgba(178, 27, 44, 0.24) !important;
 }
 
+/* Quick cards com fotos natalinas luminosas + animações festivas */
 .quick-card {
-  border: 1.5px solid rgba(217, 155, 30, 0.35) !important;
-  box-shadow: 0 16px 34px -16px rgba(120, 20, 32, 0.28) !important;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(217, 155, 30, 0.45) !important;
+  box-shadow: 0 18px 36px -14px rgba(142, 18, 33, 0.24) !important;
+  transition: transform 280ms cubic-bezier(0.22, 1.18, 0.36, 1), box-shadow 260ms ease, border-color 240ms ease;
+  animation: xmas-card-rise 520ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.quick-card:nth-child(2) { animation-delay: 70ms; }
+.quick-card:nth-child(3) { animation-delay: 140ms; }
+.quick-card:nth-child(4) { animation-delay: 210ms; }
+
+.quick-card:hover {
+  transform: translateY(-5px) scale(1.012);
+  border-color: #eab308 !important;
+  box-shadow: 0 24px 44px -14px rgba(142, 18, 33, 0.32) !important;
+}
+
+.quick-card .quick-overlay {
+  background: linear-gradient(180deg, rgba(255, 250, 242, 0.25) 0%, rgba(255, 248, 236, 0.72) 55%, rgba(162, 22, 39, 0.92) 100%) !important;
+}
+
+.quick-card .quick-icon {
+  background: linear-gradient(145deg, #c21e30, #8e1322) !important;
+  border: 2px solid rgba(255, 226, 138, 0.8) !important;
+  color: #ffe28a !important;
+  box-shadow: 0 10px 22px rgba(142, 18, 33, 0.32);
+}
+
+.quick-card .quick-copy strong span {
+  color: #6b121d !important;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+.quick-card .quick-copy strong b {
+  color: #9e1726 !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+}
+
+.quick-card .quick-split-actions button,
+.quick-card .quick-copy small {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #8c1220 !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.55) !important;
+  font-weight: 800;
+}
+
+/* Animação suave no banner principal + logo flutuando */
+.christmas-hero {
+  animation: xmas-card-rise 560ms cubic-bezier(0.22, 1.12, 0.36, 1) both;
+}
+
+.xmas-logo-frame {
+  animation: xmas-float 4.2s ease-in-out infinite;
+}
+
+.congress-mini-card {
+  animation: xmas-card-rise 480ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+.congress-mini-card:nth-child(2) { animation-delay: 55ms; }
+.congress-mini-card:nth-child(3) { animation-delay: 110ms; }
+.congress-mini-card:nth-child(4) { animation-delay: 165ms; }
+
+@keyframes xmas-card-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes xmas-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Páginas internas (Hinos, Bíblia, EBD, Calendário) 100% no tema natalino claro */
+.main {
+  padding-top: 96px !important;
+}
+
+.panel,
+.hymnal-panel {
+  background: rgba(255, 252, 247, 0.92) !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.34) !important;
+  box-shadow: 0 18px 40px -18px rgba(142, 18, 33, 0.16) !important;
+  backdrop-filter: blur(10px);
+  color: #2b1418 !important;
+}
+
+.section-header h1,
+.section-header h2,
+.panel h1,
+.panel h2 {
+  color: #8c1220 !important;
+}
+
+.section-header p,
+.panel p {
+  color: #5c3d42 !important;
+}
+
+.hymn-row {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(217, 155, 30, 0.32) !important;
+  color: #3a141a !important;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.hymn-row:hover {
+  transform: translateX(4px);
+  border-color: #c21e30 !important;
+  box-shadow: 0 8px 18px -8px rgba(142, 18, 33, 0.2);
+}
+
+.hymn-row b {
+  color: #b21b2c !important;
+}
+
+.toolbar input,
+.toolbar select,
+.field input,
+.field select {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.42) !important;
+  color: #2b1418 !important;
+}
+
+.field label {
+  color: #7c1320 !important;
+  font-weight: 700;
 }
 
 .event-card {

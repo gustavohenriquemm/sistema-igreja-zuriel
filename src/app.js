@@ -1,7 +1,7 @@
 import { renderLayout } from './components/Layout.js?v=20261207-natal1';
-import { renderHome } from './pages/HomePage.js?v=20261207-natal2';
+import { renderHome } from './pages/HomePage.js?v=20261207-natal3';
 import { renderBible } from './pages/BiblePage.js?v=20260824-6';
-import { renderHymnal } from './pages/HymnalPage.js?v=20260926-1';
+import { renderHymnal } from './pages/HymnalPage.js?v=20261207-natal3';
 import { renderCalendar } from './pages/CalendarPage.js?v=20260920-1';
 import { renderSundaySchool } from './pages/SundaySchoolPage.js?v=20261007-1';
 import { renderLessonPage } from './pages/LessonPage.js?v=20261018-1';

@@ -6,6 +6,15 @@
 
 ---
 
+## Cards Natalinos Completos, Remoção de "Hinos do Congresso" e Animações — 07/12/2026
+- **Como estava antes:** Os 4 cards de acesso rápido ainda usavam as imagens cinzas antigas do Congresso, a página de Hinos da Mocidade ainda exibia a caixa destacada "Congresso Zuriel — Hinos do Congresso" e as páginas internas mantinham o estilo anterior.
+- **O que foi alterado:**
+  - `img/natal-card-mocidade.jpg`, `img/natal-card-biblia.jpg`, `img/natal-card-ebd.jpg`, `img/natal-card-calendario.jpg` (novos): 4 fotografias natalinas luminosas geradas para substituir 100% das imagens antigas dos cards na `HomePage.js`.
+  - `src/pages/HymnalPage.js`: Removida a seção destacada "Hinos do Congresso" — todos os hinos (113, 117, 118, etc.) agora ficam normalmente na lista geral.
+  - `styles/christmas.css`: Adicionadas animações suaves de entrada em cascata nos cards e mini-cards, flutuação sutil na logo do banner, e estilização natalina clara completa nas páginas internas (Hinos, Bíblia, EBD, Calendário) com `padding-top` ajustado para as luzinhas nunca sobreporem o título.
+  - `index.html`, `css/style.css`, `js/script.js`, `src/app.js`, `service-worker.js`: Atualizados para `v=20261207-natal3` e cache `igreja-zuriel-v125`.
+- **Verificação:** Deploy Vercel (`success`) e capturas reais da Home (cards natalinos) e da página de Hinos da Mocidade (sem caixa de Congresso).
+
 ## Edição de Natal Luminosa com Banner "Feliz Natal" e Fundo Nevado Claro — 07/12/2026
 - **Como estava antes:** A primeira versão natalina ficou escura demais (fundo preto/vinho pesado) e o banner principal era apenas um degradê sem fotografia festiva.
 - **O que foi alterado:**

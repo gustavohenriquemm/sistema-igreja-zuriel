@@ -47,7 +47,6 @@ export async function renderHymnal(root, collection, navigate, route = collectio
 
   function renderList() {
     body.innerHTML = `
-      ${collection === 'mocidade' ? renderCongressHymnsSection(getCongressHymns(hymns)) : ''}
       <div class="toolbar compact">
         <div class="field">
           <label for="search">Pesquisar</label>
