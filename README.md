@@ -1,32 +1,37 @@
-# Igreja Zuriel
+# Pasta Mocidade Zuriel
 
-Sistema estatico para Biblia, Harpa Crista, hinos da mocidade e painel administrativo.
+Aplicativo da Mocidade da Igreja Parque Luiza (Grupo Zuriel) para consultar hinos, Harpa Cristã, Bíblia, lições da Escola Bíblica Dominical, calendário e avisos.
 
-## Escolha tecnica
+- [Aplicativo publicado](https://pastamocidade.vercel.app/#home)
+- [Painel de membros da liderança](https://painel-mocidade-zuriel.vercel.app/), aplicação separada deste repositório.
+- Pasta oficial do aplicativo: `G:\Meu Drive\PROJETOS\MEU PORTIFOLIO\sistema-igreja-zuriel`.
 
-A conexao administrativa foi preparada com Firebase Authentication + Firestore no plano gratuito. Essa foi a opcao escolhida porque funciona direto na Vercel sem servidor proprio, permite login seguro para regentes, grava dados em tempo real e protege escrita por regras do Firestore.
+## Executar localmente
 
-Conteudos grandes ficam fora do codigo:
+Na raiz do projeto, inicie um servidor estático e abra o endereço que ele indicar.
 
-- Biblia ARC: carregada sob demanda da base JSON aberta `damarals/biblias`.
-- Harpa Crista: carregada do JSON externo com 640 hinos.
-- Mocidade: migrada das paginas antigas para `data/hymns/mocidade.seed.json`.
-- Notificações: enviadas pelo FCM através de uma função protegida da Vercel,
-  inclusive com o aplicativo fechado e sem ativar o plano Blaze; veja
-  `docs/NOTIFICACOES.md`.
-
-## Como testar
-
-Sirva a pasta com um servidor estatico e abra `index.html`.
-
-Exemplo:
-
-```bash
+```sh
 npx serve .
 ```
 
-## Documentacao
+O Firebase fornece autenticação e armazenamento para as funções administrativas do aplicativo. A função `api/notifications.js` roda na Vercel. Consulte a documentação de instalação para verificar os pré-requisitos das operações administrativas.
 
-- Instalacao: `docs/INSTALACAO.md`
-- Deploy na Vercel: `docs/DEPLOY-VERCEL.md`
-- Regras do Firestore: `docs/firestore.rules`
+## Estrutura
+
+| Caminho | Responsabilidade |
+| --- | --- |
+| `index.html`, `js/script.js`, `src/app.js` | Entrada e navegação do aplicativo |
+| `src/pages/`, `src/components/`, `src/services/` | Telas, componentes e acesso ao conteúdo |
+| `data/hymns/`, `src/data/` | Acervo e dados usados para carregar os hinos e outros conteúdos |
+| `css/`, `styles/`, `img/` | Estilos e imagens |
+| `manifest.json`, `service-worker.js` | Instalação e funcionamento offline |
+| `admin/`, `authentication/`, `database/`, `config/`, `api/` | Administração de conteúdo do aplicativo, Firebase e notificações |
+
+## Documentação
+
+- [Instalação](docs/INSTALACAO.md)
+- [Deploy na Vercel](docs/DEPLOY-VERCEL.md)
+- [Notificações](docs/NOTIFICACOES.md)
+- [Regras do Firestore](docs/firestore.rules)
+- [Histórico das mudanças](CHANGELOG.md)
+- [Acervo HTML anterior](https://github.com/gustavohenriquemm/sistema-igreja-zuriel/tree/9a361602ce8da72f5ea6392716d2847622046f63)

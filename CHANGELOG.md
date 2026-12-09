@@ -1,5 +1,11 @@
 # Changelog & Documentação Técnica — Pasta Mocidade Zuriel
 
+## Organização do repositório — 09/12/2026
+
+- O README identifica as entradas do aplicativo, a pasta oficial no Drive, os documentos técnicos e o painel de membros como uma aplicação separada.
+- As pastas `Letras Musicas/` e `Letras Musicas 2/`, `HOme.css` e `letra.css` foram retiradas da árvore ativa. O aplicativo já carrega o acervo pela rota do hinário, pelos dados versionados e pelo Firestore. As páginas antigas e seus estilos continuam acessíveis no histórico a partir do commit `9a36160`.
+- A cópia do acervo anterior no Google Drive fica em `G:\Meu Drive\PROJETOS\MEU PORTIFOLIO\sistema-igreja-zuriel - Arquivo legado`.
+
 - **Pasta Oficial (Google Drive):** `G:\Meu Drive\PROJETOS\MEU PORTIFOLIO\sistema-igreja-zuriel\`
 - **URL de Produção (Vercel):** https://pastamocidade.vercel.app/#home
 - **Repositório GitHub:** `gustavohenriquemm/sistema-igreja-zuriel`
