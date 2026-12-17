@@ -1,5 +1,5 @@
 import { renderLayout } from './components/Layout.js?v=20261207-natal1';
-import { renderHome } from './pages/HomePage.js?v=20261207-natal3';
+import { renderHome } from './pages/HomePage.js?v=20261217-natal4';
 import { renderBible } from './pages/BiblePage.js?v=20260824-6';
 import { renderHymnal } from './pages/HymnalPage.js?v=20261207-natal3';
 import { renderCalendar } from './pages/CalendarPage.js?v=20260920-1';

@@ -1,19 +1,19 @@
 const CACHE_PREFIX = 'igreja-zuriel-';
-const CACHE_NAME = `${CACHE_PREFIX}v125`;
+const CACHE_NAME = `${CACHE_PREFIX}v126`;
 const APP_SHELL = [
   '/index.html',
   '/manifest.json',
-  '/css/style.css?v=20261207-natal3',
+  '/css/style.css?v=20261217-natal4',
   '/styles/app.css?v=20261018-1',
-  '/styles/christmas.css?v=20261207-natal3',
-  '/js/script.js?v=20261207-natal3',
-  '/src/app.js?v=20261207-natal3',
+  '/styles/christmas.css?v=20261217-natal4',
+  '/js/script.js?v=20261217-natal4',
+  '/src/app.js?v=20261217-natal4',
   '/src/components/Layout.js?v=20261207-natal1',
-  '/src/pages/HomePage.js?v=20261207-natal3',
+  '/src/pages/HomePage.js?v=20261217-natal4',
   '/src/pages/HymnalPage.js?v=20261207-natal3',
   '/src/utils/christmasSnow.js?v=20261207-natal2',
   '/img/logo-mocidade-zuriel.jpg?v=20261207-natal1',
-  '/img/natal-banner-home.jpg?v=20261207-natal2',
+  '/img/natal-banner-home.jpg?v=20261217-natal4',
   '/img/natal-fundo.jpg?v=20261207-natal2',
   '/img/natal-card-mocidade.jpg?v=20261207-natal3',
   '/img/natal-card-biblia.jpg?v=20261207-natal3',

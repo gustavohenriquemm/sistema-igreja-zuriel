@@ -21,15 +21,18 @@ export function renderHome(root, navigate) {
   root.innerHTML = `
     <section class="home-premium fade-in">
       <button class="christmas-hero" type="button" data-route="calendar" aria-label="Abrir agenda de Natal da Mocidade Zuriel">
-        <div class="xmas-logo-frame">
-          <img src="img/logo-mocidade-zuriel.jpg?v=20261207-natal1" alt="Logo Oficial Mocidade Zuriel" fetchpriority="high" decoding="async">
-        </div>
         <div class="xmas-hero-copy">
-          <span class="xmas-badge">✦ Mocidade Zuriel • Dezembro</span>
+          <span class="xmas-badge">
+            <svg class="xmas-flame-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M13.4 2.2c.6 3.1-1.3 5.1-2.8 6.8-1.5 1.7-2.7 3.2-2.7 5.6 0 2.6 2 4.7 4.6 4.7 3.1 0 5.3-2.5 5.3-5.9 0-2.6-1.2-5.1-2.5-6.9-.1 1.6-.8 2.8-1.9 3.6.9-2.2 1.1-5.1 0-7.9zm-1.1 14.9c-1.1 0-2-.9-2-2.1 0-1.3.9-2.2 1.9-3.3.8 1 1.7 2.1 1.7 3.4 0 1.2-.7 2-1.6 2z"/>
+            </svg>
+            <span>Mocidade Zuriel • Natal</span>
+          </span>
           <h2>Feliz Natal!</h2>
-          <p>Que a paz e a alegria de Cristo iluminem sua família. Acesse os louvores, a Bíblia e nossa programação de fim de ano.</p>
+          <p>Que a paz e a alegria de Cristo iluminem sua família.<span class="xmas-copy-extra"> Acesse os louvores, a Bíblia e nossa programação de fim de ano.</span></p>
           <span class="xmas-verse-pill">Isaías 9:6 • Ver programação →</span>
         </div>
+        <div class="xmas-hero-stage" aria-hidden="true"></div>
       </button>
 
       <section class="congress-mini-grid" aria-label="Informacoes do congresso">
