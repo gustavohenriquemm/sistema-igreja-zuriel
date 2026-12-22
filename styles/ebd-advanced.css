@@ -1,0 +1,1401 @@
+/* ==========================================================================
+   MÓDULO AVANÇADO EBD — CONSTÂNCIA SEMANAL, DEVOCIONAL GUIADO, OFENSIVA & RANKING
+   Harmonizado com a Edição de Natal Luminosa e com o tema padrão Zuriel.
+   ========================================================================== */
+
+.ebd-hub-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ebd-hub-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ebd-hub-user h1 {
+  margin: 4px 0 0;
+  font-size: clamp(1.35rem, 4.4vw, 1.8rem);
+  line-height: 1.15;
+  color: #231417;
+}
+
+.ebd-streak-pill,
+.ebd-top-streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 138, 0.55);
+  background: linear-gradient(135deg, #b21b2c, #8c1220);
+  color: #ffe28a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(140, 18, 32, 0.2);
+}
+
+/* Hero Card */
+.ebd-hero-card {
+  border-radius: 24px;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 86% 16%, rgba(255, 226, 138, 0.24), transparent 50%),
+    linear-gradient(145deg, #9d1626 0%, #6d0e1a 100%);
+  border: 1.5px solid rgba(255, 226, 138, 0.45);
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(109, 14, 26, 0.24);
+}
+
+.ebd-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ebd-hero-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ebd-hero-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #ffe28a;
+  margin-bottom: 6px;
+}
+
+.ebd-hero-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+  line-height: 1.22;
+  color: #ffffff !important;
+}
+
+.ebd-hero-copy p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(255, 246, 232, 0.92) !important;
+}
+
+.ebd-ring-box {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-ring-box svg {
+  width: 86px;
+  height: 86px;
+  transform: rotate(-90deg);
+}
+
+.ebd-ring-label {
+  position: absolute;
+  text-align: center;
+  line-height: 1;
+}
+
+.ebd-ring-label strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ebd-ring-label span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ffe28a;
+}
+
+.ebd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ebd-cta-gold {
+  flex: 1 1 200px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ffe28a 0%, #e0a324 100%);
+  color: #231417;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 22px rgba(217, 155, 30, 0.28);
+}
+
+.ebd-cta-outline {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(255, 226, 138, 0.55);
+  background: rgba(255, 250, 242, 0.12);
+  color: #fff8eb;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.ebd-cta-red-full {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #b81d2e 0%, #8c1220 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 12px 26px rgba(140, 18, 32, 0.24);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.ebd-cta-red-full:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.ebd-cta-red-full:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Sub-blocks */
+.ebd-sub-block {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ebd-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ebd-block-head h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #231417;
+  padding-left: 10px;
+  border-left: 4px solid #b21b2c;
+}
+
+.ebd-block-head span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8c1220;
+}
+
+/* Week Strip */
+.ebd-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 12px 8px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  box-shadow: 0 6px 18px rgba(140, 18, 32, 0.05);
+}
+
+.ebd-week-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  border-radius: 12px;
+}
+
+.ebd-week-cell.is-today {
+  background: rgba(178, 27, 44, 0.08);
+  border: 1px solid rgba(178, 27, 44, 0.3);
+}
+
+.ebd-week-cell small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6c575c;
+  text-transform: uppercase;
+}
+
+.ebd-week-cell.is-today small {
+  color: #b21b2c;
+}
+
+.ebd-week-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f5ece0;
+  color: #7d676c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-week-dot.is-done {
+  background: #b21b2c;
+  color: #ffffff;
+}
+
+.ebd-week-dot.is-now {
+  background: #ffffff;
+  border: 2px solid #d99b1e;
+  color: #8c1220;
+}
+
+/* Habits */
+.ebd-habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ebd-habit-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  background: #ffffff;
+  color: #231417;
+  text-align: left;
+  box-shadow: 0 5px 15px rgba(35, 20, 23, 0.04);
+}
+
+.ebd-habit-row.ebd-habit-focus {
+  border: 1.5px solid #d99b1e;
+  background: linear-gradient(135deg, #fffdf8, #fff3dc);
+}
+
+.ebd-habit-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(178, 27, 44, 0.09);
+  color: #b21b2c;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ebd-habit-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ebd-habit-copy strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #231417;
+}
+
+.ebd-habit-copy small {
+  display: block;
+  font-size: 0.76rem;
+  color: #6c575c;
+  margin-top: 2px;
+}
+
+.ebd-habit-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(178, 27, 44, 0.35);
+  color: #b21b2c;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ebd-habit-row.is-done .ebd-habit-check {
+  background: #195439;
+  border-color: #195439;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   DEVOCIONAL AVANÇADO + QUESTIONÁRIO + OFENSIVA + RANKING
+   ========================================================================== */
+.ebd-pro-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ebd-top-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ebd-top-nav-row .quiz-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.95) !important;
+  border: 1px solid rgba(178, 27, 44, 0.22) !important;
+  color: #8c1220 !important;
+  font-weight: 700;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 16px rgba(35, 20, 23, 0.12);
+}
+
+.ebd-intro-pro {
+  background: #ffffff !important;
+  color: #231417 !important;
+  border: 1px solid rgba(178, 27, 44, 0.16) !important;
+}
+
+.ebd-intro-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(178, 27, 44, 0.1);
+  color: #8c1220;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.ebd-lesson-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(178, 27, 44, 0.24);
+  background: #fffaf2;
+  color: #231417;
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-lesson-dot.active {
+  background: #b21b2c;
+  border-color: #b21b2c;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(178, 27, 44, 0.3);
+}
+
+.ebd-lesson-dot.locked {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Advanced Devotional Container */
+.ebd-dev-advanced {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fffaf2 !important;
+  color: #231417 !important;
+  border: 1px solid rgba(178, 27, 44, 0.16) !important;
+  padding: 16px !important;
+  border-radius: 24px !important;
+}
+
+.ebd-dev-advanced.font-sm { font-size: 0.92rem; }
+.ebd-dev-advanced.font-md { font-size: 1rem; }
+.ebd-dev-advanced.font-lg { font-size: 1.12rem; }
+
+.ebd-dev-banner {
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(145deg, #981524 0%, #680d18 100%);
+  border: 1.5px solid rgba(255, 226, 138, 0.45);
+  color: #ffffff;
+}
+
+.ebd-dev-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.ebd-dev-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 226, 138, 0.22);
+  border: 1px solid rgba(255, 226, 138, 0.5);
+  color: #ffe28a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ebd-dev-switch-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.ebd-dev-banner h2 {
+  margin: 0 0 6px;
+  font-size: 1.35em;
+  line-height: 1.2;
+  color: #ffffff !important;
+}
+
+.ebd-dev-banner p {
+  margin: 0;
+  font-size: 0.8em;
+  color: rgba(255, 245, 230, 0.9) !important;
+}
+
+/* 5-Stage Stepper */
+.ebd-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.12);
+  overflow-x: auto;
+}
+
+.ebd-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7c676c;
+  white-space: nowrap;
+}
+
+.ebd-step b {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f3e9db;
+  color: #7c676c;
+  font-size: 0.65rem;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-step.is-done { color: #195439; }
+.ebd-step.is-done b { background: #195439; color: #ffffff; }
+.ebd-step.is-now { color: #b21b2c; }
+.ebd-step.is-now b { background: #b21b2c; color: #ffffff; }
+
+/* Reader Toolbar */
+.ebd-reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ebd-tb-group {
+  display: flex;
+  gap: 8px;
+}
+
+.ebd-tb-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(178, 27, 44, 0.2);
+  background: #ffffff;
+  color: #231417;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.ebd-tb-muted {
+  color: #6c575c;
+  background: transparent;
+}
+
+/* Audio Player */
+.ebd-audio-card {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  box-shadow: 0 8px 20px rgba(140, 18, 32, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ebd-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ebd-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #b81d2e, #8c1220);
+  color: #ffe28a;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ebd-audio-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.ebd-audio-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #231417;
+}
+
+.ebd-audio-meta small {
+  display: block;
+  font-size: 0.74rem;
+  color: #6c575c;
+}
+
+.ebd-eq {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+
+.ebd-eq i {
+  display: block;
+  width: 3px;
+  height: 7px;
+  border-radius: 4px;
+  background: #b21b2c;
+}
+
+.ebd-audio-card.is-playing .ebd-eq i {
+  animation: ebdEqPulse 0.7s ease-in-out infinite alternate;
+}
+.ebd-audio-card.is-playing .ebd-eq i:nth-child(2) { animation-delay: 0.15s; }
+.ebd-audio-card.is-playing .ebd-eq i:nth-child(3) { animation-delay: 0.3s; }
+.ebd-audio-card.is-playing .ebd-eq i:nth-child(4) { animation-delay: 0.1s; }
+.ebd-audio-card.is-playing .ebd-eq i:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes ebdEqPulse {
+  from { height: 5px; }
+  to { height: 18px; }
+}
+
+.ebd-audio-scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6c575c;
+}
+
+.ebd-scrub-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: #f3e9db;
+  overflow: hidden;
+}
+
+.ebd-scrub-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b21b2c, #d99b1e);
+  transition: width 0.25s linear;
+}
+
+/* Weekday Pills */
+.ebd-day-pills {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.ebd-day-pill {
+  padding: 8px 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  background: #ffffff;
+  color: #231417;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.ebd-day-pill b { font-size: 0.74rem; }
+.ebd-day-pill small { font-size: 0.62rem; color: #6c575c; text-align: center; }
+
+.ebd-day-pill.is-active {
+  background: #b21b2c;
+  border-color: #b21b2c;
+  color: #ffffff;
+}
+
+.ebd-day-pill.is-active small { color: #ffe28a; }
+
+/* Verse Hero */
+.ebd-verse-hero {
+  position: relative;
+  margin: 0;
+  padding: 18px 18px 16px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #981524, #6c0e19);
+  color: #ffffff;
+}
+
+.ebd-verse-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 16px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: #ffe28a;
+}
+
+.ebd-verse-hero small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #ffe28a;
+  margin-bottom: 6px;
+}
+
+.ebd-verse-hero p {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.15em;
+  line-height: 1.45;
+  color: #ffffff !important;
+}
+
+.ebd-verse-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 226, 0.85);
+}
+
+.ebd-bible-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 250, 242, 0.16);
+  color: #ffe28a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Editorial Cards */
+.ebd-article-card,
+.ebd-meditation-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.12);
+}
+
+.ebd-article-card h3,
+.ebd-meditation-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 1em;
+  color: #8c1220;
+}
+
+.ebd-article-card p {
+  margin: 0 0 10px;
+  line-height: 1.65;
+  color: #3a292d;
+}
+
+.ebd-article-card p:last-child { margin-bottom: 0; }
+
+/* Keyword Exegesis Card */
+.ebd-keyword-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff5f6, #fcecef);
+  border: 1px solid rgba(178, 27, 44, 0.22);
+}
+
+.ebd-kw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.ebd-kw-head small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #b21b2c;
+}
+
+.ebd-kw-head span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(178, 27, 44, 0.1);
+  color: #8c1220;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ebd-keyword-card strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.2em;
+  color: #231417;
+  margin-bottom: 4px;
+}
+
+.ebd-keyword-card p {
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.55;
+  color: #4a3237;
+}
+
+/* Chapter Accordion */
+.ebd-chapter-accordion {
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  padding: 14px 16px;
+}
+
+.ebd-chapter-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #8c1220;
+  list-style: none;
+}
+
+.ebd-chapter-accordion summary span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ebd-chapter-accordion summary b {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(178, 27, 44, 0.08);
+}
+
+/* Meditation & Journal */
+.ebd-med-list {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #3a292d;
+  line-height: 1.5;
+}
+
+.ebd-journal-box label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8c1220;
+  margin-bottom: 6px;
+}
+
+.ebd-journal-box textarea {
+  width: 100%;
+  min-height: 86px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 155, 30, 0.45);
+  background: #fffaf2;
+  color: #231417;
+  resize: vertical;
+}
+
+.ebd-journal-box small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.74rem;
+  color: #6c575c;
+}
+
+/* Challenge & Prayer */
+.ebd-challenge-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff9ec, #faeccb);
+  border: 1px solid rgba(217, 155, 30, 0.45);
+}
+
+.ebd-challenge-card small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #9b6a08;
+  margin-bottom: 5px;
+}
+
+.ebd-challenge-card p {
+  margin: 0;
+  color: #36250f;
+  line-height: 1.55;
+}
+
+.ebd-prayer-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px dashed rgba(178, 27, 44, 0.34);
+}
+
+.ebd-prayer-card small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #b21b2c;
+  margin-bottom: 6px;
+}
+
+.ebd-prayer-card p {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.55;
+  color: #2f1c20;
+}
+
+/* Quiz Pro */
+.ebd-quiz-pro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #fffaf2 !important;
+  color: #231417 !important;
+  border: 1px solid rgba(178, 27, 44, 0.16) !important;
+  padding: 18px !important;
+  border-radius: 24px !important;
+}
+
+.ebd-quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8c1220;
+}
+
+.ebd-quiz-top .ebd-dev-pill {
+  background: rgba(178, 27, 44, 0.1);
+  border-color: rgba(178, 27, 44, 0.25);
+  color: #8c1220;
+}
+
+.ebd-quiz-feedback {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.ebd-quiz-feedback.is-ok {
+  background: #195439;
+  color: #ecfdf3;
+}
+
+.ebd-quiz-feedback.is-info {
+  background: #fff3dc;
+  border: 1px solid #d99b1e;
+  color: #5b3b06;
+}
+
+.ebd-quiz-qbox {
+  padding: 18px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(178, 27, 44, 0.12);
+}
+
+.ebd-quiz-qbox small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #b21b2c;
+  margin-bottom: 6px;
+}
+
+.ebd-quiz-qbox h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: #231417;
+}
+
+.ebd-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ebd-quiz-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(178, 27, 44, 0.14);
+  background: #ffffff;
+  color: #231417;
+  text-align: left;
+}
+
+.ebd-opt-ltr {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f5ece0;
+  color: #8c1220;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ebd-opt-txt {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.38;
+}
+
+.ebd-opt-tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #195439;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.ebd-quiz-opt.is-correct {
+  background: #e6f4ed;
+  border-color: #195439;
+}
+
+.ebd-quiz-opt.is-correct .ebd-opt-ltr {
+  background: #195439;
+  color: #ffffff;
+}
+
+.ebd-quiz-opt.is-wrong {
+  background: #fdecec;
+  border-color: #b21b2c;
+}
+
+/* Lucis Celebration Screen */
+.ebd-lucis-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 18px !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 226, 138, 0.52), transparent 62%),
+    linear-gradient(180deg, #fae9e4 0%, #fffaf2 55%, #f8ede1 100%) !important;
+  border: 1.5px solid rgba(217, 155, 30, 0.35) !important;
+  color: #231417 !important;
+}
+
+.ebd-lucis-brand strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 4px;
+  color: #8c1220;
+}
+
+.ebd-lucis-brand small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #6c575c;
+}
+
+.ebd-lucis-emblem {
+  position: relative;
+  margin: 8px 0 4px;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-lucis-aura {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 184, 46, 0.45), transparent 72%);
+}
+
+.ebd-lucis-count {
+  margin: 4px 0 6px;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  color: #231417;
+}
+
+.ebd-lucis-count span {
+  font-size: 2.3rem;
+  color: #b21b2c;
+}
+
+.ebd-lucis-msg {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: #5c484c;
+  max-width: 380px;
+}
+
+.ebd-lucis-week {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  padding: 14px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  margin-bottom: 14px;
+}
+
+.ebd-lw-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ebd-lw-day small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #6c575c;
+}
+
+.ebd-lw-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(178, 27, 44, 0.08);
+  color: transparent;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+}
+
+.ebd-lw-dot.is-done {
+  background: #b21b2c;
+  color: #ffffff;
+}
+
+.ebd-lw-dot.is-pop {
+  background: linear-gradient(145deg, #f5c342, #d99b1e);
+  color: #231417;
+  box-shadow: 0 0 0 4px rgba(217, 155, 30, 0.28);
+}
+
+.ebd-lucis-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ebd-stat-box {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(178, 27, 44, 0.12);
+}
+
+.ebd-stat-box strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #8c1220;
+  line-height: 1;
+}
+
+.ebd-stat-box span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: #6c575c;
+}
+
+.ebd-lucis-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ebd-link-plain {
+  border: 0;
+  background: transparent;
+  color: #8c1220;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px;
+}
+
+/* Ranking & Prize Banner */
+.ebd-ranking-card {
+  padding: 0 !important;
+  overflow: hidden;
+  background: #ffffff !important;
+  border: 1px solid rgba(178, 27, 44, 0.16) !important;
+  border-radius: 24px !important;
+}
+
+.ebd-ranking-header {
+  padding: 18px;
+  background: linear-gradient(145deg, #981524, #6b0e19);
+  color: #ffffff;
+  text-align: center;
+}
+
+.ebd-ranking-header small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #ffe28a;
+}
+
+.ebd-ranking-header h3 {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  color: #ffffff !important;
+}
+
+.ebd-ranking-card [data-ranking-list] {
+  padding: 16px;
+}
+
+.ebd-podium {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ebd-pod-card {
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: #fffaf2;
+  border: 1px solid rgba(178, 27, 44, 0.14);
+  text-align: center;
+}
+
+.ebd-pod-card.is-pos-1 {
+  background: linear-gradient(145deg, #fff9ec, #faeccb);
+  border-color: #d99b1e;
+}
+
+.ebd-pod-rank {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #b21b2c;
+  color: #ffe28a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.ebd-pod-name {
+  display: block;
+  font-size: 0.84rem;
+  color: #231417;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ebd-pod-pts {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #8c1220;
+}
+
+.ebd-rank-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ebd-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fffaf2;
+  border: 1px solid rgba(178, 27, 44, 0.1);
+  color: #231417;
+  font-size: 0.86rem;
+}
+
+.ebd-rank-row.is-me {
+  background: #fff3dc;
+  border-color: #d99b1e;
+}
+
+.ebd-rk-pos { font-weight: 800; color: #8c1220; width: 28px; }
+.ebd-rk-name { flex: 1; font-weight: 600; }
+
+.ebd-prize-banner {
+  margin: 0 16px 16px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #981524, #6d0e1a);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ebd-prize-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 226, 138, 0.2);
+  color: #ffe28a;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.ebd-prize-banner small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #ffe28a;
+  margin-bottom: 3px;
+}
+
+.ebd-prize-banner strong {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+  .ebd-hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ebd-day-pills {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

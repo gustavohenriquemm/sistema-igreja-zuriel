@@ -1,1 +1,1 @@
-import "../src/app.js?v=20261217-natal4";
+import "../src/app.js?v=20261221-ebd1";

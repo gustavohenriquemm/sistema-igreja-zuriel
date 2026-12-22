@@ -1,13 +1,14 @@
 const CACHE_PREFIX = 'igreja-zuriel-';
-const CACHE_NAME = `${CACHE_PREFIX}v126`;
+const CACHE_NAME = `${CACHE_PREFIX}v127`;
 const APP_SHELL = [
   '/index.html',
   '/manifest.json',
-  '/css/style.css?v=20261217-natal4',
+  '/css/style.css?v=20261221-ebd1',
   '/styles/app.css?v=20261018-1',
   '/styles/christmas.css?v=20261217-natal4',
-  '/js/script.js?v=20261217-natal4',
-  '/src/app.js?v=20261217-natal4',
+  '/styles/ebd-advanced.css?v=20261221-ebd1',
+  '/js/script.js?v=20261221-ebd1',
+  '/src/app.js?v=20261221-ebd1',
   '/src/components/Layout.js?v=20261207-natal1',
   '/src/pages/HomePage.js?v=20261217-natal4',
   '/src/pages/HymnalPage.js?v=20261207-natal3',
@@ -19,9 +20,10 @@ const APP_SHELL = [
   '/img/natal-card-biblia.jpg?v=20261207-natal3',
   '/img/natal-card-ebd.jpg?v=20261207-natal3',
   '/img/natal-card-calendario.jpg?v=20261207-natal3',
-  '/src/pages/SundaySchoolPage.js?v=20261007-1',
+  '/src/pages/SundaySchoolPage.js?v=20261221-ebd1',
   '/src/pages/LessonPage.js?v=20261018-1',
-  '/src/pages/QuizPage.js?v=20261018-1',
+  '/src/pages/QuizPage.js?v=20261221-ebd1',
+  '/src/services/ebdStreakService.js?v=20261221-ebd1',
   '/src/data/sundaySchoolLessons.js?v=20261007-1',
   '/src/data/sundaySchoolContent.js?v=20261018-1',
   '/src/components/icons.js?v=20261001-1',

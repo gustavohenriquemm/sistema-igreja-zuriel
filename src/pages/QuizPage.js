@@ -2,11 +2,18 @@ import { icon } from '../components/icons.js?v=20261001-1';
 import { loadPublicQuizScores, saveQuizScore } from '../../database/firestore.js?v=20261001-1';
 import { SUNDAY_SCHOOL_LESSONS, getLessonReleaseDate, isLessonReleased } from '../data/sundaySchoolLessons.js?v=20261007-1';
 import { getBibleBook } from '../services/bibleService.js?v=20261002-1';
+import {
+  getStreakSummary,
+  markTodayCompleted,
+  readReaderPrefs,
+  readStudentName,
+  writeReaderPrefs,
+  writeStudentName,
+} from '../services/ebdStreakService.js?v=20261221-ebd1';
 
 export const QUIZ_ID = 'licoes-1-11';
-const POINTS_PER_QUESTION = 5;
+const POINTS_PER_QUESTION = 50;
 const LOCAL_KEY = 'zuriel:quiz-scores:v1';
-const NAME_KEY = 'zuriel:devotional-name:v1';
 
 const QUESTIONS = [
   {
@@ -168,6 +175,20 @@ const DEVOTIONALS = [
   },
 ];
 
+const LESSON_KEYWORDS = {
+  1: { term: 'Kairós', lang: 'Grego · Tempo de Deus', meaning: 'O tempo oportuno conduzido pela soberania divina, no qual cada geração é chamada a viver com esperança ativa.' },
+  2: { term: 'Chokmah', lang: 'Hebraico · Sabedoria Prática', meaning: 'Habilidade técnica aliada ao temor do Senhor, como visto em Bezalel ao consagrar seu ofício para a glória de Deus.' },
+  3: { term: 'Pistis & Gnosis', lang: 'Grego · Fé e Conhecimento', meaning: 'A fé madura não teme investigar a criação; ela une razão humilde e reverência diante do Criador.' },
+  4: { term: 'Mordomia', lang: 'Princípio Bíblico', meaning: 'Administrar com responsabilidade criativa tudo o que Deus confia às nossas mãos, incluindo ferramentas e inovação.' },
+  5: { term: 'Imago Dei', lang: 'Latim · Imagem de Deus', meaning: 'A dignidade singular do ser humano criado para amar, criar e se relacionar com Deus — algo que nenhuma máquina substitui.' },
+  6: { term: 'Agape', lang: 'Grego · Amor Prático', meaning: 'O critério ético que orienta cada escolha digital: buscar a verdade, a justiça e a edificação real do próximo.' },
+  7: { term: 'Kerygma', lang: 'Grego · Proclamação', meaning: 'Anunciar o Evangelho com fidelidade e mansidão, usando o alcance digital como ponte para comunhão verdadeira.' },
+  8: { term: 'Santidade da Vida', lang: 'Princípio Bíblico', meaning: 'Reconhecer que cada ser humano tem valor sagrado desde a concepção, acima de qualquer interesse técnico.' },
+  9: { term: 'Integridade', lang: 'Princípio Ético', meaning: 'Transparência, respeito à intimidade do próximo e fidelidade diante de Deus, mesmo quando ninguém está olhando.' },
+  10: { term: 'Enkrateia', lang: 'Grego · Domínio Próprio', meaning: 'A liberdade gerada pelo Espírito para usar a tecnologia como ferramenta sem ser dominado por telas e notificações.' },
+  11: { term: 'Diákrisis', lang: 'Grego · Discernimento', meaning: 'Capacidade espiritual desenvolvida na comunhão diária com Deus para ler os sinais do tempo sem medo e com firme esperança.' },
+};
+
 const DEVOTIONAL_DETAILS = {
   1: { context: 'Hoje você vai olhar para a História com os olhos da esperança bíblica: Deus não abandonou a criação e conduz todas as coisas para a restauração em Cristo.', reflection: 'O progresso que Deus deseja começa dentro de nós: conhecer Sua Palavra, amadurecer na fé e viver de modo coerente com a esperança.', questions: ['Onde tenho procurado segurança para o futuro?', 'Que atitude de santidade posso praticar hoje?', 'Como minha esperança pode encorajar alguém?'], prayer: 'Senhor, firma meu coração na Tua promessa e ensina-me a viver o presente com esperança e fidelidade.' },
   2: { context: 'A revista mostra que ferramentas, construção, escrita e comunicação já faziam parte da vida bíblica. A questão não é fugir da técnica, mas consagrá-la ao serviço.', reflection: 'Deus pode usar sua habilidade profissional, criatividade e ferramentas simples para abençoar pessoas e preservar a verdade.', questions: ['Que habilidade Deus me deu?', 'Como posso usá-la para servir?', 'Minha forma de comunicar transmite verdade?'], prayer: 'Deus, recebe minhas habilidades e guia minhas mãos para que tudo o que eu fizer sirva ao bem e glorifique o Teu nome.' },
@@ -199,51 +220,92 @@ const WEEKLY_READINGS = {
 const FULL_PASSAGE_ROUTES = { 1: 'REV:21:1', 2: 'PRO:8:12', 3: 'HEB:11:1', 4: '1CO:10:31', 5: 'GEN:1:27', 6: 'COL:3:23', 7: 'ACT:1:8', 8: 'PSA:139:13', 9: 'PSA:139:7', 10: '1CO:10:14', 11: 'REV:21:1' };
 
 let scoresUnsubscribe;
+let latestMergedScores = [];
+
+function stopNarration() {
+  try {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  } catch { /* ignore */ }
+}
 
 export function renderQuiz(root, navigate, route = 'devotional') {
+  stopNarration();
   scoresUnsubscribe?.();
   root.closest('.app-shell')?.classList.add('devotional-shell');
+  const streak = getStreakSummary();
+  const monthName = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+
   root.innerHTML = `
-    <section class="quiz-page fade-in">
-      <header class="quiz-hero">
-        <div class="devotional-hero-copy">
-          <div class="quiz-kicker">Plano devocional · Escola Bíblica</div>
-          <h1>11 dias com propósito</h1>
-          <p>Leia, pratique e viva a Palavra um dia de cada vez. O devocional e a pergunta caminham junto com a lição da Escola Bíblica.</p>
-          <div class="quiz-meta"><span>${icon('book')} 11 dias de leitura</span><span>${icon('star')} 5 pontos por acerto</span><span>10 min por dia</span></div>
-        </div>
-        <div class="devotional-plan-mark" aria-hidden="true"><span>${icon('book')}</span><strong>11</strong><small>lições</small></div>
-      </header>
+    <section class="quiz-page ebd-pro-page fade-in">
+      <div class="ebd-top-nav-row">
+        <button class="quiz-back-link" type="button" data-route="ebd">${icon('arrow-left')} Escola Bíblica</button>
+        <span class="ebd-top-streak-chip">
+          <svg width="13" height="17" viewBox="0 0 56 76" aria-hidden="true"><path fill="currentColor" d="M29 2c6 13-5 19 1 29 4 7 11 7 13 15 3 12-6 25-20 28 6-5 8-10 6-15-2-4-6-5-7-10-2-7 5-12 6-19-6 6-16 12-17 23-7-10-4-19 3-27C21 18 28 12 29 2Z"/></svg>
+          <span data-header-streak>${streak.streak} ${streak.streak === 1 ? 'dia' : 'dias'} de ofensiva</span>
+        </span>
+      </div>
+
       <div class="quiz-layout">
         <div class="quiz-stage" data-quiz-stage></div>
-        <aside class="quiz-ranking" data-ranking-panel>
-          <div class="quiz-section-title"><span>${icon('award')}</span><div><strong>Top 3 da semana</strong><small>Quem está caminhando com a gente</small></div></div>
+
+        <aside class="quiz-ranking ebd-ranking-card" data-ranking-panel>
+          <div class="ebd-ranking-header">
+            <small>Ranking Geral · ${escapeHtml(monthName)}</small>
+            <h3>Constância da EBD</h3>
+          </div>
           <div data-ranking-list><p class="empty">Carregando ranking...</p></div>
+          <div class="ebd-prize-banner">
+            <span class="ebd-prize-ico">${icon('award')}</span>
+            <div>
+              <small>Premiação Mensal EBD</small>
+              <strong>No final do mês, o 1º lugar do ranking geral ganha o prêmio especial da EBD.</strong>
+            </div>
+          </div>
         </aside>
       </div>
-      <button class="quiz-back-link" type="button" data-route="ebd">${icon('arrow-left')} Voltar para a Escola Bíblica</button>
     </section>
   `;
 
-  root.querySelector('[data-route="ebd"]').addEventListener('click', () => navigate('ebd'));
-  const ranking = mergeScores(readLocalScores(), []);
-  renderRanking(root, ranking);
-  scoresUnsubscribe = loadPublicQuizScores((remoteScores) => {
-    renderRanking(root, mergeScores(remoteScores, readLocalScores()));
+  root.querySelector('[data-route="ebd"]').addEventListener('click', () => {
+    stopNarration();
+    navigate('ebd');
   });
+
+  latestMergedScores = mergeScores(readLocalScores(), []);
+  renderRanking(root, latestMergedScores);
+  scoresUnsubscribe = loadPublicQuizScores((remoteScores) => {
+    latestMergedScores = mergeScores(remoteScores, readLocalScores());
+    renderRanking(root, latestMergedScores);
+  });
+
+  if (String(route).includes('ranking')) {
+    showIntro(root, 0);
+    setTimeout(() => root.querySelector('[data-ranking-panel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return;
+  }
+
   const requestedLesson = Number(String(route).match(/lesson-(\d+)/)?.[1] || 0);
-  showIntro(root, requestedLesson);
+  const savedName = readStudentName();
+  const availableIndexes = getAvailableIndexes();
+  if (requestedLesson > 0 && savedName.length >= 2) {
+    const firstIdx = getFirstAvailableIndex(requestedLesson, availableIndexes);
+    const pos = availableIndexes.indexOf(firstIdx);
+    startDevotional(root, savedName, availableIndexes, pos >= 0 ? pos : 0);
+  } else {
+    showIntro(root, requestedLesson);
+  }
 }
 
 function getAvailableIndexes(now = new Date()) {
   return DEVOTIONALS
-    .map((devotional, index) => isLessonReleased(SUNDAY_SCHOOL_LESSONS[devotional.lesson - 1], now) ? index : -1)
+    .map((devotional, index) => (isLessonReleased(SUNDAY_SCHOOL_LESSONS[devotional.lesson - 1], now) ? index : -1))
     .filter((index) => index >= 0);
 }
 
 function getFirstAvailableIndex(requestedLesson = 0, availableIndexes = getAvailableIndexes()) {
   const requestedIndex = requestedLesson > 0 ? DEVOTIONALS.findIndex((item) => item.lesson === requestedLesson) : -1;
-  return requestedIndex >= 0 && availableIndexes.includes(requestedIndex) ? requestedIndex : availableIndexes[0];
+  if (requestedIndex >= 0 && availableIndexes.includes(requestedIndex)) return requestedIndex;
+  return availableIndexes[availableIndexes.length - 1] ?? 0;
 }
 
 function formatReleaseDate(lessonNumber) {
@@ -254,32 +316,59 @@ function formatReleaseDate(lessonNumber) {
 }
 
 function showIntro(root, requestedLesson = 0) {
+  stopNarration();
   const stage = root.querySelector('[data-quiz-stage]');
-  const savedName = readParticipantName();
+  const savedName = readStudentName();
   const availableIndexes = getAvailableIndexes();
   const nextLocked = DEVOTIONALS.find((devotional) => !availableIndexes.includes(DEVOTIONALS.indexOf(devotional)));
   const firstAvailableIndex = getFirstAvailableIndex(requestedLesson, availableIndexes);
   const firstLesson = DEVOTIONALS[firstAvailableIndex] || DEVOTIONALS[0];
   const firstLessonPosition = availableIndexes.indexOf(firstAvailableIndex);
+
   stage.innerHTML = `
-    <article class="quiz-card quiz-intro-card plan-start-card">
-      <div class="plan-start-art" aria-hidden="true"><span>${icon('book')}</span><i></i><b>${icon('heart')}</b></div>
-      <div class="devotional-card-eyebrow">Plano devocional</div>
-      <h2>11 dias com propósito</h2>
-      <p class="plan-lead">Leia, pratique e viva a Palavra um dia de cada vez — sempre conectado à lição da Escola Bíblica.</p>
-      <div class="devotional-path"><strong>Seu caminho</strong><div class="devotional-dots" aria-label="Progresso do plano">${DEVOTIONALS.map((item, index) => `<span class="${availableIndexes.includes(index) ? (index === firstAvailableIndex ? 'active' : 'available') : 'locked'}" title="${availableIndexes.includes(index) ? `Lição ${item.lesson}` : `Libera em ${formatReleaseDate(item.lesson)}`} ">${item.lesson}</span>`).join('')}</div></div>
-      <div class="plan-steps">
-        <div><span>${icon('book')}</span><strong>Leia</strong><small>Versículo e reflexão</small></div>
-        <div><span>${icon('heart')}</span><strong>Pratique</strong><small>Uma atitude para hoje</small></div>
-        <div><span>${icon('award')}</span><strong>Responda</strong><small>Uma pergunta da lição</small></div>
+    <article class="quiz-card quiz-intro-card plan-start-card ebd-intro-pro">
+      <div class="ebd-intro-badge">Devocional Diário · Revista EBD</div>
+      <h2>Estudo diário com constância</h2>
+      <p class="plan-lead">Leia o devocional completo da revista, ouça a reflexão guiada, responda ao questionário e acumule pontos no ranking mensal da Mocidade Zuriel.</p>
+
+      <div class="devotional-path">
+        <strong>Escolha ou continue uma lição</strong>
+        <div class="devotional-dots" aria-label="Lições disponíveis">
+          ${DEVOTIONALS.map((item, index) => {
+            const unlocked = availableIndexes.includes(index);
+            return `<button type="button" class="ebd-lesson-dot ${unlocked ? (index === firstAvailableIndex ? 'active' : 'available') : 'locked'}" data-pick-lesson="${item.lesson}" ${unlocked ? '' : 'disabled'} title="${unlocked ? `Lição ${item.lesson}: ${item.title}` : `Libera em ${formatReleaseDate(item.lesson)}`}">${item.lesson}</button>`;
+          }).join('')}
+        </div>
       </div>
-      <label class="quiz-name-label" for="quiz-participant-name">Seu nome para o ranking</label>
-      <input id="quiz-participant-name" class="quiz-name-input" type="text" maxlength="40" autocomplete="name" placeholder="Digite seu nome" value="${escapeHtml(savedName)}" />
-      <button class="primary-button quiz-start-button" type="button" data-start-quiz>Começar Dia ${firstLesson.lesson} ${icon('arrow')}</button>
-      ${nextLocked ? `<p class="quiz-release-note">Próximo devocional: Lição ${nextLocked.lesson} libera em ${formatReleaseDate(nextLocked.lesson)}.</p>` : '<p class="quiz-release-note">Todas as lições deste plano já estão disponíveis.</p>'}
-      <p class="quiz-note">${savedName ? `Nome salvo: <strong>${escapeHtml(savedName)}</strong>. Ele será usado automaticamente nas próximas lições.` : 'Digite seu primeiro nome uma vez. Ele será usado automaticamente nas próximas lições e no ranking.'}</p>
+
+      <div class="plan-steps">
+        <div><span>${icon('book')}</span><strong>Estude</strong><small>Áudio, texto e palavra-chave</small></div>
+        <div><span>${icon('heart')}</span><strong>Pratique</strong><small>Meditação, desafio e oração</small></div>
+        <div><span>${icon('award')}</span><strong>Pontue</strong><small>Questionário + ofensiva</small></div>
+      </div>
+
+      <label class="quiz-name-label" for="quiz-participant-name">Seu nome para a ofensiva e o ranking</label>
+      <input id="quiz-participant-name" class="quiz-name-input" type="text" maxlength="40" autocomplete="name" placeholder="Digite seu nome (ex.: Victor)" value="${escapeHtml(savedName)}" />
+      <button class="ebd-cta-red-full" type="button" data-start-quiz>Abrir Devocional da Lição ${firstLesson.lesson} ${icon('arrow')}</button>
+      ${nextLocked ? `<p class="quiz-release-note">Próximo devocional: Lição ${nextLocked.lesson} libera em ${formatReleaseDate(nextLocked.lesson)}.</p>` : '<p class="quiz-release-note">Todas as 11 lições deste trimestre já estão liberadas.</p>'}
     </article>
   `;
+
+  let chosenPos = firstLessonPosition >= 0 ? firstLessonPosition : 0;
+  const startBtn = stage.querySelector('[data-start-quiz]');
+  stage.querySelectorAll('[data-pick-lesson]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lessonNum = Number(btn.dataset.pickLesson);
+      const idx = DEVOTIONALS.findIndex((d) => d.lesson === lessonNum);
+      const p = availableIndexes.indexOf(idx);
+      if (p >= 0) {
+        chosenPos = p;
+        stage.querySelectorAll('[data-pick-lesson]').forEach((el) => el.classList.toggle('active', el === btn));
+        startBtn.innerHTML = `Abrir Devocional da Lição ${lessonNum} ${icon('arrow')}`;
+      }
+    });
+  });
+
   const input = stage.querySelector('#quiz-participant-name');
   const start = () => {
     const name = input.value.trim().replace(/\s+/g, ' ');
@@ -290,10 +379,10 @@ function showIntro(root, requestedLesson = 0) {
       return;
     }
     input.setCustomValidity('');
-    writeParticipantName(name);
-    startDevotional(root, name, availableIndexes, firstLessonPosition >= 0 ? firstLessonPosition : 0);
+    writeStudentName(name);
+    startDevotional(root, name, availableIndexes, chosenPos);
   };
-  stage.querySelector('[data-start-quiz]').addEventListener('click', start);
+  startBtn.addEventListener('click', start);
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') start();
   });
@@ -302,16 +391,27 @@ function showIntro(root, requestedLesson = 0) {
 function startDevotional(root, displayName, availableIndexes = getAvailableIndexes(), position = 0) {
   const safeIndexes = availableIndexes.length ? availableIndexes : [0];
   const safePosition = Math.min(Math.max(position, 0), safeIndexes.length - 1);
-  const state = { displayName, availableIndexes: safeIndexes, position: safePosition, index: safeIndexes[safePosition], readingDay: 0, answers: {}, selected: null };
+  // Default readingDay to current weekday (Mon=0..Sat=5)
+  const dow = new Date().getDay();
+  const defaultDay = dow >= 1 && dow <= 6 ? dow - 1 : 0;
+  const state = {
+    displayName,
+    availableIndexes: safeIndexes,
+    position: safePosition,
+    index: safeIndexes[safePosition],
+    readingDay: defaultDay,
+    selected: null,
+    answered: false,
+  };
   renderDevotional(root, state);
 }
 
 function getDailyDevotional(devotional, detail, reading) {
-  const [day, reference, focus] = reading;
+  const [day, reference, focus] = reading || ['Hoje', devotional.reference, devotional.title];
   return {
-    context: `A leitura de ${day}-feira é ${reference}. Leia o capítulo inteiro, observando o que ele revela sobre ${focus.toLowerCase()} Esse texto faz parte da caminhada da Lição ${devotional.lesson}.`,
-    reflection: `Depois de ler ${reference}, volte ao tema da lição: ${focus} Pergunte ao Senhor como essa verdade aparece na sua história e qual resposta de fé o capítulo pede de você hoje.`,
-    questions: [`O que o capítulo de ${reference} revela sobre Deus?`, `Que atitude a leitura de hoje convida você a praticar?`, `Como essa passagem se conecta ao tema “${devotional.title}”?`],
+    context: `A leitura de ${day}-feira é ${reference}. Leia a passagem com atenção, observando o que ela revela sobre ${focus.toLowerCase()} Esse estudo faz parte da caminhada semanal da Lição ${devotional.lesson}.`,
+    reflection: `Depois de meditar em ${reference}, traga o tema da lição para a sua rotina: ${focus} Pergunte ao Senhor como essa verdade fortalece suas decisões hoje.`,
+    questions: detail.questions || [`O que ${reference} revela sobre Deus?`, 'Que atitude prática essa passagem pede de mim hoje?'],
     prayer: detail.prayer,
   };
 }
@@ -326,153 +426,470 @@ async function loadFullChapter(target, reading) {
     if (!chapter || !target.isConnected) return;
     target.innerHTML = `<div class="devotional-chapter-heading"><strong>${escapeHtml(book.name || bookCode)} ${chapter.number}</strong><small>Capítulo completo · ARC</small></div><div class="devotional-chapter-verses">${chapter.verses.map((verse) => `<p><b>${verse.number}</b><span>${escapeHtml(verse.text)}</span></p>`).join('')}</div>`;
   } catch {
-    if (target.isConnected) target.innerHTML = '<p class="devotional-chapter-error">Não foi possível carregar o capítulo agora. Você pode tentar novamente tocando em “Ver passagem na Bíblia”.</p>';
+    if (target.isConnected) target.innerHTML = '<p class="devotional-chapter-error">Não foi possível carregar o capítulo agora. Você pode abrir diretamente na aba Bíblia.</p>';
   }
 }
 
 function renderDevotional(root, state) {
+  stopNarration();
   const devotional = DEVOTIONALS[state.index];
   const detail = DEVOTIONAL_DETAILS[devotional.lesson] || { context: devotional.text, reflection: devotional.practice, questions: ['O que Deus está me ensinando?', 'Como praticarei isso hoje?'], prayer: 'Senhor, ajuda-me a viver a Tua Palavra.' };
+  const keyword = LESSON_KEYWORDS[devotional.lesson] || LESSON_KEYWORDS[11];
   const weekly = WEEKLY_READINGS[devotional.lesson] || [];
   const reading = weekly[state.readingDay] || weekly[0];
   const daily = getDailyDevotional(devotional, detail, reading);
   const passageRoute = reading?.[3] || FULL_PASSAGE_ROUTES[devotional.lesson] || '';
   const stage = root.querySelector('[data-quiz-stage]');
-  const progress = Math.round((state.position / state.availableIndexes.length) * 100);
   const noteKey = getDevotionalNoteKey(devotional.lesson);
-  const isLastReading = state.readingDay >= weekly.length - 1;
+  const prefs = readReaderPrefs();
+
   stage.innerHTML = `
-    <article class="quiz-card devotional-card">
-      <div class="devotional-topline"><span class="devotional-day">DIA ${String(devotional.lesson).padStart(2, '0')}</span><span>${state.position + 1} de ${state.availableIndexes.length} disponíveis</span><strong>${progress}% concluído</strong></div>
-      <div class="quiz-progress"><span style="width:${progress}%"></span></div>
-      <div class="devotional-heading"><div class="devotional-lesson-number">${devotional.lesson}</div><div><div class="quiz-question-label">Lição ${devotional.lesson}</div><h2>${escapeHtml(devotional.title)}</h2></div></div>
-      <div class="devotional-reading-time"><span>${icon('book')} Leitura de hoje</span><span>~ 10 min · leia, medite e ore</span></div>
-      <div class="devotional-scripture"><div class="devotional-scripture-label">Texto para guardar · ${escapeHtml(reading?.[1] || devotional.reference)}</div><blockquote>${escapeHtml(devotional.verse)}</blockquote><small>${escapeHtml(devotional.reference)}</small>${passageRoute ? `<a class="devotional-passage-link" href="/#bible:${passageRoute}">${icon('book')} Ver a passagem na Bíblia</a>` : ''}</div>
-      <details class="devotional-collapsible devotional-context"><summary><span>${icon('book')}</span><strong>Contexto da leitura de ${escapeHtml(reading?.[0] || '')}</strong><small>Toque para abrir o contexto completo</small><b>+</b></summary><div class="devotional-collapsible-content"><p>${escapeHtml(daily.context)}</p><p class="devotional-context-lesson">${escapeHtml(detail.context)}</p></div></details>
-      <section class="devotional-section devotional-reflection devotional-reflection-large"><div class="devotional-section-heading"><span>${icon('heart')}</span><div><strong>Medite na Palavra</strong><small>${escapeHtml(reading?.[1] || '')} · ${escapeHtml(reading?.[2] || '')}</small></div></div><p>${escapeHtml(daily.reflection)}</p><p class="devotional-reflection-highlight">${escapeHtml(detail.reflection)}</p><div class="devotional-reading-bridge"><strong>Leitura do dia</strong><span>Leia primeiro o capítulo completo; depois volte para esta meditação.</span></div></section>
-      <section class="devotional-chapter-card"><div class="devotional-section-heading"><span>${icon('book')}</span><div><strong>Capítulo completo</strong><small>${escapeHtml(reading?.[1] || '')} · leitura semanal de ${escapeHtml(reading?.[0] || '')}</small></div></div><div class="devotional-chapter-content" data-full-chapter><p class="devotional-chapter-loading">Carregando o capítulo completo...</p></div></section>
-      <section class="devotional-weekly-reading"><div class="devotional-section-heading"><span>${icon('calendar')}</span><div><strong>Leitura semanal</strong><small>Escolha o dia e leia o capítulo inteiro</small></div></div><div class="devotional-week-grid">${weekly.map(([day, reference, label, route], index) => `<button class="devotional-week-item ${index === state.readingDay ? 'active' : ''}" type="button" data-reading-day="${index}"><b>${day}</b><strong>${reference}</strong><span>${label}</span><em>${index === state.readingDay ? 'Lendo agora' : 'Abrir leitura'} ${icon('arrow')}</em></button>`).join('')}</div></section>
-      <section class="devotional-section devotional-questions"><div class="devotional-section-heading"><span>${icon('award')}</span><div><strong>Perguntas para refletir</strong><small>Responda com sinceridade diante de Deus</small></div></div><ol>${daily.questions.map((question) => `<li>${escapeHtml(question)}</li>`).join('')}</ol></section>
-      <div class="devotional-practice"><strong>Para praticar hoje</strong><p>${escapeHtml(devotional.practice)}</p></div>
-      <section class="devotional-prayer"><div class="devotional-section-heading"><span>${icon('heart')}</span><div><strong>Oração</strong><small>Converse com Deus</small></div></div><p>${escapeHtml(daily.prayer)}</p></section>
-      <section class="devotional-journal"><label for="devotional-note-${devotional.lesson}">${icon('book')} O que Deus falou com você?</label><textarea id="devotional-note-${devotional.lesson}" data-devotional-note data-note-key="${noteKey}" maxlength="1200" placeholder="Escreva uma frase, uma decisão ou um pedido de oração...">${escapeHtml(readDevotionalNote(devotional.lesson))}</textarea><small data-devotional-note-status>Salvo neste aparelho</small></section>
-      <div class="devotional-check"><span>${icon('heart')} <b>Reserve um minuto para conversar com Deus.</b></span><button class="primary-button" type="button" data-open-question>${isLastReading ? 'Concluir semana e responder' : `Concluir leitura de ${escapeHtml(reading?.[0] || '')} e continuar`} ${icon('arrow')}</button></div>
+    <article class="quiz-card devotional-card ebd-dev-advanced font-${prefs.fontSize}">
+      <!-- Banner Editorial da Lição -->
+      <header class="ebd-dev-banner">
+        <div class="ebd-dev-banner-top">
+          <span class="ebd-dev-pill">Revista EBD · Lição ${String(devotional.lesson).padStart(2, '0')} · ${escapeHtml(reading?.[0] || 'Hoje')}</span>
+          <button class="ebd-dev-switch-btn" type="button" data-change-lesson>Trocar lição</button>
+        </div>
+        <h2>${escapeHtml(devotional.title)}</h2>
+        <p>4º Trimestre · Fé, Tecnologia e Propósito · ${escapeHtml(reading?.[1] || devotional.reference)}</p>
+      </header>
+
+      <!-- Barra Guiada de 5 Etapas -->
+      <div class="ebd-stepper" aria-label="Etapas do devocional">
+        <span class="ebd-step is-done"><b>✓</b>Leitura</span>
+        <span class="ebd-step is-now"><b>2</b>Estudo</span>
+        <span class="ebd-step"><b>3</b>Reflexão</span>
+        <span class="ebd-step"><b>4</b>Desafio</span>
+        <span class="ebd-step"><b>5</b>Oração</span>
+      </div>
+
+      <!-- Controles de Leitura (Aa / Velocidade Áudio / Tempo) -->
+      <div class="ebd-reader-toolbar">
+        <div class="ebd-tb-group">
+          <button class="ebd-tb-chip" type="button" data-cycle-font>Aa ${prefs.fontSize === 'sm' ? 'Pequeno' : prefs.fontSize === 'lg' ? 'Grande' : 'Médio'}</button>
+          <button class="ebd-tb-chip" type="button" data-cycle-rate>${prefs.speechRate}x Áudio</button>
+        </div>
+        <span class="ebd-tb-chip ebd-tb-muted">6 min de estudo</span>
+      </div>
+
+      <!-- Player de Áudio Guiado (Web Speech pt-BR) -->
+      <div class="ebd-audio-card" data-audio-card>
+        <div class="ebd-audio-row">
+          <button class="ebd-play-btn" type="button" data-toggle-audio aria-label="Ouvir devocional guiado">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-play-icon><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <div class="ebd-audio-meta">
+            <strong data-audio-label>Ouvir devocional guiado da revista</strong>
+            <small>Narração · Lição ${devotional.lesson} · Mocidade Zuriel</small>
+          </div>
+          <div class="ebd-eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="ebd-audio-scrub">
+          <span data-audio-status>Toque para ouvir</span>
+          <div class="ebd-scrub-track"><div class="ebd-scrub-fill" data-scrub-fill></div></div>
+          <span>${prefs.speechRate}x</span>
+        </div>
+      </div>
+
+      <!-- Seletor de Dia da Semana (Seg a Sáb) -->
+      <div class="ebd-day-pills" role="tablist" aria-label="Leitura semanal">
+        ${weekly.map(([day, ref], idx) => `
+          <button type="button" class="ebd-day-pill ${idx === state.readingDay ? 'is-active' : ''}" data-reading-day="${idx}">
+            <b>${day}</b>
+            <small>${ref}</small>
+          </button>
+        `).join('')}
+      </div>
+
+      <!-- Texto Áureo em Destaque -->
+      <blockquote class="ebd-verse-hero">
+        <small>Texto Áureo · ${escapeHtml(reading?.[1] || devotional.reference)}</small>
+        <p>${escapeHtml(devotional.verse)}</p>
+        <div class="ebd-verse-footer">
+          <span>${escapeHtml(devotional.reference)}</span>
+          ${passageRoute ? `<a class="ebd-bible-jump" href="/#bible:${passageRoute}">${icon('book')} Abrir na Bíblia</a>` : ''}
+        </div>
+      </blockquote>
+
+      <!-- 1. Contexto da Revista -->
+      <section class="ebd-article-card">
+        <h3>${icon('book')} 1. Contexto da Revista (Lição ${devotional.lesson})</h3>
+        <p>${escapeHtml(devotional.text)}</p>
+        <p>${escapeHtml(daily.context)}</p>
+      </section>
+
+      <!-- Palavra-Chave / Exegese -->
+      <section class="ebd-keyword-card">
+        <div class="ebd-kw-head">
+          <small>Palavra-Chave do Estudo</small>
+          <span>${escapeHtml(keyword.lang)}</span>
+        </div>
+        <strong>${escapeHtml(keyword.term)}</strong>
+        <p>${escapeHtml(keyword.meaning)}</p>
+      </section>
+
+      <!-- 2. Reflexão Profunda -->
+      <section class="ebd-article-card">
+        <h3>${icon('heart')} 2. Reflexão para a Sua Semana</h3>
+        <p>${escapeHtml(detail.reflection)}</p>
+        <p>${escapeHtml(daily.reflection)}</p>
+      </section>
+
+      <!-- Capítulo Bíblico Completo (Expansível) -->
+      <details class="ebd-chapter-accordion">
+        <summary>
+          <span>${icon('book')} Ler capítulo completo (${escapeHtml(reading?.[1] || devotional.reference)})</span>
+          <b>Abrir</b>
+        </summary>
+        <div class="devotional-chapter-content" data-full-chapter>
+          <p class="devotional-chapter-loading">Carregando o capítulo completo...</p>
+        </div>
+      </details>
+
+      <!-- 3. Meditação & Anotação Pessoal -->
+      <section class="ebd-meditation-card">
+        <h3>${icon('award')} 3. Meditação &amp; Anotação Pessoal</h3>
+        <ol class="ebd-med-list">
+          ${daily.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}
+        </ol>
+        <div class="ebd-journal-box">
+          <label for="devotional-note-${devotional.lesson}">Anotação de ${escapeHtml(state.displayName)} (salva neste aparelho)</label>
+          <textarea id="devotional-note-${devotional.lesson}" data-devotional-note data-note-key="${noteKey}" maxlength="1200" placeholder="Escreva o que Deus falou com você nesta lição...">${escapeHtml(readDevotionalNote(devotional.lesson))}</textarea>
+          <small data-devotional-note-status>Salvo automaticamente neste aparelho</small>
+        </div>
+      </section>
+
+      <!-- 4. Desafio Prático -->
+      <section class="ebd-challenge-card">
+        <small>4. Desafio Prático de Hoje</small>
+        <p>${escapeHtml(devotional.practice)}</p>
+      </section>
+
+      <!-- 5. Oração Guiada -->
+      <section class="ebd-prayer-card">
+        <small>5. Oração Guiada do Dia</small>
+        <p>“${escapeHtml(daily.prayer)}”</p>
+      </section>
+
+      <!-- CTA para o Questionário -->
+      <button class="ebd-cta-red-full" type="button" data-open-question>
+        <span>Concluir Leitura e Responder Questionário · +${POINTS_PER_QUESTION} PTS</span>
+        ${icon('arrow')}
+      </button>
     </article>
   `;
+
+  // Bind font size toggle
+  stage.querySelector('[data-cycle-font]').addEventListener('click', () => {
+    const order = ['sm', 'md', 'lg'];
+    const next = order[(order.indexOf(readReaderPrefs().fontSize) + 1) % order.length];
+    writeReaderPrefs({ fontSize: next });
+    renderDevotional(root, state);
+  });
+
+  // Bind speech rate toggle
+  stage.querySelector('[data-cycle-rate]').addEventListener('click', () => {
+    const rates = [1, 1.25, 1.5];
+    const curr = readReaderPrefs().speechRate;
+    const next = rates[(rates.indexOf(curr) + 1) % rates.length];
+    writeReaderPrefs({ speechRate: next });
+    renderDevotional(root, state);
+  });
+
+  // Bind guided Web Speech narration
+  const audioCard = stage.querySelector('[data-audio-card]');
+  const playBtn = stage.querySelector('[data-toggle-audio]');
+  const playIcon = stage.querySelector('[data-play-icon]');
+  const audioStatus = stage.querySelector('[data-audio-status]');
+  const scrubFill = stage.querySelector('[data-scrub-fill]');
+  let isSpeaking = false;
+
+  playBtn.addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) {
+      audioStatus.textContent = 'Áudio indisponível neste navegador';
+      return;
+    }
+    if (isSpeaking) {
+      stopNarration();
+      isSpeaking = false;
+      audioCard.classList.remove('is-playing');
+      playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      audioStatus.textContent = 'Pausado';
+      return;
+    }
+    const narrationText = [
+      `Lição ${devotional.lesson}. ${devotional.title}.`,
+      `Texto áureo: ${devotional.verse}.`,
+      devotional.text,
+      `Palavra-chave: ${keyword.term}. ${keyword.meaning}.`,
+      detail.reflection,
+      `Desafio de hoje: ${devotional.practice}.`,
+      `Oração do dia: ${daily.prayer}`,
+    ].join(' ');
+
+    stopNarration();
+    const utter = new SpeechSynthesisUtterance(narrationText);
+    utter.lang = 'pt-BR';
+    utter.rate = readReaderPrefs().speechRate;
+    utter.onstart = () => {
+      isSpeaking = true;
+      audioCard.classList.add('is-playing');
+      playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+      audioStatus.textContent = 'Reproduzindo narração...';
+    };
+    utter.onboundary = (ev) => {
+      if (narrationText.length > 0 && scrubFill) {
+        const pct = Math.min(100, Math.round((ev.charIndex / narrationText.length) * 100));
+        scrubFill.style.width = `${pct}%`;
+      }
+    };
+    utter.onend = () => {
+      isSpeaking = false;
+      audioCard.classList.remove('is-playing');
+      playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      audioStatus.textContent = 'Narração concluída';
+      if (scrubFill) scrubFill.style.width = '100%';
+    };
+    window.speechSynthesis.speak(utter);
+  });
+
+  // Bind note autosave
   const note = stage.querySelector('[data-devotional-note]');
   const noteStatus = stage.querySelector('[data-devotional-note-status]');
   note.addEventListener('input', () => {
     writeDevotionalNote(devotional.lesson, note.value);
     noteStatus.textContent = 'Anotação salva neste aparelho';
   });
-  stage.querySelectorAll('[data-reading-day]').forEach((button) => button.addEventListener('click', () => {
-    state.readingDay = Number(button.dataset.readingDay);
-    renderDevotional(root, state);
-  }));
-  loadFullChapter(stage.querySelector('[data-full-chapter]'), reading);
-  stage.querySelector('[data-open-question]').addEventListener('click', () => {
-    if (!isLastReading) {
-      state.readingDay += 1;
+
+  // Bind weekday selector
+  stage.querySelectorAll('[data-reading-day]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.readingDay = Number(button.dataset.readingDay);
       renderDevotional(root, state);
-      return;
-    }
+    });
+  });
+
+  stage.querySelector('[data-change-lesson]').addEventListener('click', () => showIntro(root, devotional.lesson));
+
+  loadFullChapter(stage.querySelector('[data-full-chapter]'), reading);
+
+  stage.querySelector('[data-open-question]').addEventListener('click', () => {
+    stopNarration();
+    state.selected = null;
+    state.answered = false;
     renderQuestion(root, state);
+    stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
 
 function renderQuestion(root, state) {
   const question = QUESTIONS[state.index];
   const stage = root.querySelector('[data-quiz-stage]');
-  const progress = Math.round(((state.position + 0.5) / state.availableIndexes.length) * 100);
+
   stage.innerHTML = `
-    <article class="quiz-card quiz-question-card">
-      <div class="quiz-progress-row"><span>Questão ${state.position + 1} de ${state.availableIndexes.length}</span><strong>${progress}%</strong></div>
-      <div class="quiz-progress"><span style="width:${progress}%"></span></div>
-      <div class="quiz-question-label">Lição ${question.lesson} · Pergunta liberada</div>
-      <h2>${escapeHtml(question.text)}</h2>
-      <div class="quiz-options" role="radiogroup" aria-label="Alternativas">
-        ${question.options.map((option, index) => `<button class="quiz-option" type="button" role="radio" aria-checked="false" data-option="${index}"><span>${String.fromCharCode(65 + index)}</span>${escapeHtml(option)}</button>`).join('')}
+    <article class="quiz-card quiz-question-card ebd-quiz-pro">
+      <div class="ebd-quiz-top">
+        <span class="ebd-dev-pill">Questionário · Lição ${question.lesson}</span>
+        <strong>+${POINTS_PER_QUESTION} PTS</strong>
       </div>
-      <div class="quiz-actions"><span class="quiz-points">Vale ${POINTS_PER_QUESTION} pontos</span><button class="primary-button" type="button" data-next-quiz disabled>${state.position === state.availableIndexes.length - 1 ? 'Finalizar' : 'Próxima'} ${icon('arrow')}</button></div>
+      <div class="ebd-quiz-feedback" data-quiz-feedback hidden></div>
+      <div class="ebd-quiz-qbox">
+        <small>Fixação do Devocional de Hoje</small>
+        <h2>${escapeHtml(question.text)}</h2>
+      </div>
+      <div class="ebd-quiz-options" role="radiogroup" aria-label="Alternativas">
+        ${question.options.map((option, index) => `
+          <button class="ebd-quiz-opt" type="button" role="radio" aria-checked="false" data-option="${index}">
+            <span class="ebd-opt-ltr">${String.fromCharCode(65 + index)}</span>
+            <span class="ebd-opt-txt">${escapeHtml(option)}</span>
+            <span class="ebd-opt-tag" hidden>+${POINTS_PER_QUESTION} PTS</span>
+          </button>
+        `).join('')}
+      </div>
+      <button class="ebd-cta-red-full" type="button" data-finish-ofensiva disabled>
+        <span>Registrar Minha Ofensiva</span>
+        ${icon('arrow')}
+      </button>
     </article>
   `;
-  const next = stage.querySelector('[data-next-quiz]');
-  stage.querySelectorAll('[data-option]').forEach((button) => button.addEventListener('click', () => {
-    state.selected = Number(button.dataset.option);
-    stage.querySelectorAll('[data-option]').forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('selected', selected);
-      item.setAttribute('aria-checked', String(selected));
+
+  const finishBtn = stage.querySelector('[data-finish-ofensiva]');
+  const feedbackEl = stage.querySelector('[data-quiz-feedback]');
+  const optButtons = [...stage.querySelectorAll('[data-option]')];
+
+  optButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (state.answered) return;
+      state.selected = Number(button.dataset.option);
+      state.answered = true;
+      const isCorrect = state.selected === question.answer;
+
+      optButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === question.answer) {
+          btn.classList.add('is-correct');
+          btn.querySelector('.ebd-opt-ltr').textContent = '✓';
+          if (isCorrect) btn.querySelector('.ebd-opt-tag').hidden = false;
+        } else if (idx === state.selected && !isCorrect) {
+          btn.classList.add('is-wrong');
+        }
+      });
+
+      feedbackEl.hidden = false;
+      feedbackEl.className = `ebd-quiz-feedback ${isCorrect ? 'is-ok' : 'is-info'}`;
+      feedbackEl.textContent = isCorrect
+        ? `Resposta correta! +${POINTS_PER_QUESTION} pontos garantidos para o ranking.`
+        : 'Boa tentativa! Veja a resposta destacada em verde e registre sua ofensiva de hoje.';
+
+      finishBtn.disabled = false;
     });
-    next.disabled = false;
-  }));
-  next.addEventListener('click', () => {
-    if (state.selected === null) return;
-    state.answers[state.index] = state.selected;
-    if (state.position === state.availableIndexes.length - 1) {
-      finishQuiz(root, state);
-      return;
-    }
-    state.position += 1;
-    state.index = state.availableIndexes[state.position];
-    state.readingDay = 0;
-    state.selected = null;
-    renderDevotional(root, state);
   });
+
+  finishBtn.addEventListener('click', () => completeLessonAndShowStreak(root, state, state.selected === question.answer));
 }
 
-async function finishQuiz(root, state) {
-  const correctAnswers = state.availableIndexes.reduce((total, index) => total + (state.answers[index] === QUESTIONS[index].answer ? 1 : 0), 0);
-  const score = correctAnswers * POINTS_PER_QUESTION;
+async function completeLessonAndShowStreak(root, state, isCorrect) {
+  const streak = markTodayCompleted();
+  const headerStreak = root.querySelector('[data-header-streak]');
+  if (headerStreak) headerStreak.textContent = `${streak.streak} ${streak.streak === 1 ? 'dia' : 'dias'} de ofensiva`;
+
+  const earnedPoints = isCorrect ? POINTS_PER_QUESTION : 10; // 50 pts for right answer, 10 pts participation
+  const participantId = slugify(state.displayName);
+  const existing = latestMergedScores.find((item) => item.participantId === participantId);
+  const previousScore = Number(existing?.score || 0);
   const entry = {
     quizId: QUIZ_ID,
-    participantId: slugify(state.displayName),
+    participantId,
     displayName: state.displayName,
-    score,
-    correctAnswers,
-    totalQuestions: state.availableIndexes.length,
+    score: previousScore + earnedPoints,
+    correctAnswers: Number(existing?.correctAnswers || 0) + (isCorrect ? 1 : 0),
+    totalQuestions: Number(existing?.totalQuestions || 0) + 1,
+    streak: streak.streak,
     updatedAt: Date.now(),
   };
-  const localScores = mergeScores(readLocalScores(), [entry]);
-  writeLocalScores(localScores);
-  showResult(root, entry, localScores, true);
+
+  const merged = mergeScores(latestMergedScores, readLocalScores(), [entry]);
+  latestMergedScores = merged;
+  writeLocalScores(merged);
+  renderRanking(root, merged);
+  renderStreakCelebration(root, state, streak, earnedPoints, entry);
+
   try {
     await saveQuizScore(entry);
   } catch {
-    // O resultado local continua disponível quando o Firebase estiver indisponível.
+    // Continua salvo localmente caso offline.
   }
 }
 
-function showResult(root, entry, scores, savedLocally) {
+function renderStreakCelebration(root, state, streak, earnedPoints, entry) {
   const stage = root.querySelector('[data-quiz-stage]');
-  const ordered = mergeScores(scores, [entry]);
-  const position = ordered.findIndex((item) => item.participantId === entry.participantId) + 1;
+  const position = latestMergedScores.findIndex((i) => i.participantId === entry.participantId) + 1;
+
   stage.innerHTML = `
-    <article class="quiz-card quiz-result-card">
-      <span class="quiz-card-icon">${icon('star')}</span>
-      <div class="quiz-question-label">Questionário concluído</div>
-      <h2>${entry.score >= 45 ? 'Excelente revisão!' : entry.score >= 30 ? 'Muito bem!' : 'Continue estudando!'}</h2>
-      <div class="quiz-score"><strong>${entry.score}</strong><span>/ ${entry.totalQuestions * POINTS_PER_QUESTION} pontos</span></div>
-      <p>Você acertou <strong>${entry.correctAnswers} de ${entry.totalQuestions}</strong> questões e está em <strong>${position}º lugar</strong> no ranking deste aparelho.</p>
-      <p class="quiz-note">${savedLocally ? 'Pontuação salva. Se houver internet, ela também será sincronizada com o ranking geral.' : ''}</p>
-      <div class="quiz-result-actions"><button class="primary-button" type="button" data-retry-quiz>Tentar novamente</button><button class="plain-button" type="button" data-scroll-ranking>Ver ranking</button></div>
+    <article class="quiz-card ebd-lucis-card fade-in">
+      <div class="ebd-lucis-brand">
+        <strong>ZURIEL</strong>
+        <small>Constância Diária · EBD</small>
+      </div>
+
+      <div class="ebd-lucis-emblem" aria-hidden="true">
+        <div class="ebd-lucis-aura"></div>
+        <svg width="164" height="154" viewBox="0 0 264 248" fill="none">
+          <defs>
+            <linearGradient id="zFlameApp" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FFE89E"/>
+              <stop offset="0.45" stop-color="#E0A324"/>
+              <stop offset="1" stop-color="#B21B2C"/>
+            </linearGradient>
+          </defs>
+          <circle cx="132" cy="114" r="84" stroke="#D99B1E" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+          <g transform="translate(99, 30) scale(1.18)">
+            <path fill="url(#zFlameApp)" d="M29 2c6 13-5 19 1 29 4 7 11 7 13 15 3 12-6 25-20 28 6-5 8-10 6-15-2-4-6-5-7-10-2-7 5-12 6-19-6 6-16 12-17 23-7-10-4-19 3-27C21 18 28 12 29 2Z"/>
+            <path fill="#8C1220" d="M30 36c2 8 10 10 7 20-2 6-7 10-13 13 4-6 1-10-2-13-4-5 2-13 8-20Z"/>
+          </g>
+          <g transform="translate(52, 132)">
+            <path d="M10 68 C42 54 66 56 80 68 C94 56 118 54 150 68 L156 76 C122 63 96 65 80 77 C64 65 38 63 4 76 Z" fill="#8C1220"/>
+            <path d="M14 26 C44 16 68 20 80 34 L80 68 C66 56 42 52 10 64 Z" fill="#FFFFFF" stroke="#D99B1E" stroke-width="1.6"/>
+            <path d="M146 26 C116 16 92 20 80 34 L80 68 C94 56 118 52 150 64 Z" fill="#FFF7EA" stroke="#D99B1E" stroke-width="1.6"/>
+            <path d="M80 66 L76 92 L80 87 L84 92 Z" fill="#B21B2C"/>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="ebd-lucis-count"><span>${streak.streak}</span> ${streak.streak === 1 ? 'Dia de Ofensiva!' : 'Dias de Ofensiva!'}</h2>
+      <p class="ebd-lucis-msg">Parabéns, <strong>${escapeHtml(state.displayName)}</strong>! Você somou <strong>+${earnedPoints} pontos</strong> e está em <strong>${position}º lugar</strong> no ranking.</p>
+
+      <div class="ebd-lucis-week">
+        ${streak.weekDays.map((day) => `
+          <div class="ebd-lw-day">
+            <small>${day.label}</small>
+            <span class="ebd-lw-dot ${day.isToday ? 'is-pop' : day.done ? 'is-done' : ''}">${day.done || day.isToday ? '✓' : ''}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="ebd-lucis-stats">
+        <div class="ebd-stat-box">
+          <strong>${streak.streak}</strong>
+          <span>Dias Seguidos</span>
+        </div>
+        <div class="ebd-stat-box">
+          <strong>${streak.monthDays}</strong>
+          <span>Dias no Mês</span>
+        </div>
+      </div>
+
+      <div class="ebd-lucis-actions">
+        <button class="ebd-cta-red-full" type="button" data-scroll-ranking>Ver Ranking Geral do Mês ${icon('arrow')}</button>
+        <button class="ebd-link-plain" type="button" data-back-intro>Escolher outra lição</button>
+      </div>
     </article>
   `;
-  stage.querySelector('[data-retry-quiz]').addEventListener('click', () => showIntro(root));
-  stage.querySelector('[data-scroll-ranking]').addEventListener('click', () => root.querySelector('[data-ranking-panel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
+  stage.querySelector('[data-scroll-ranking]').addEventListener('click', () => {
+    root.querySelector('[data-ranking-panel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  stage.querySelector('[data-back-intro]').addEventListener('click', () => showIntro(root));
 }
 
 function renderRanking(root, scores) {
   const target = root.querySelector('[data-ranking-list]');
   if (!target) return;
-  const ordered = mergeScores(scores, []).slice(0, 3);
-  target.innerHTML = ordered.length ? ordered.map((item, index) => `
-    <div class="ranking-row ${index < 3 ? `ranking-top-${index + 1}` : ''}">
-      <span class="ranking-position">${index + 1}</span>
-      <span class="ranking-name">${escapeHtml(item.displayName)}</span>
-      <strong>${item.score} pts</strong>
+  const ordered = mergeScores(scores, []).slice(0, 10);
+  const myId = slugify(readStudentName());
+  if (!ordered.length) {
+    target.innerHTML = '<p class="empty">Ainda não há pontuações este mês. Conclua o devocional de hoje e seja o 1º!</p>';
+    return;
+  }
+
+  const top3 = ordered.slice(0, 3);
+  const rest = ordered.slice(3);
+
+  target.innerHTML = `
+    <div class="ebd-podium">
+      ${top3.map((item, idx) => `
+        <div class="ebd-pod-card is-pos-${idx + 1} ${item.participantId === myId ? 'is-me' : ''}">
+          <span class="ebd-pod-rank">${idx + 1}º</span>
+          <strong class="ebd-pod-name">${escapeHtml(item.displayName)}</strong>
+          <span class="ebd-pod-pts">${item.score} pts</span>
+        </div>
+      `).join('')}
     </div>
-  `).join('') : '<p class="empty">Ainda não há pontuações. Seja o primeiro!</p>';
+    ${rest.length ? `
+      <div class="ebd-rank-rows">
+        ${rest.map((item, idx) => `
+          <div class="ebd-rank-row ${item.participantId === myId ? 'is-me' : ''}">
+            <span class="ebd-rk-pos">${idx + 4}º</span>
+            <span class="ebd-rk-name">${escapeHtml(item.displayName)}${item.participantId === myId ? ' (Você)' : ''}</span>
+            <strong>${item.score} pts</strong>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
 }
 
 function readLocalScores() {
@@ -488,24 +905,16 @@ function getDevotionalNoteKey(lessonNumber) {
   return `zuriel:devotional-note:v1:${lessonNumber}`;
 }
 
-function readParticipantName() {
-  try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; }
-}
-
-function writeParticipantName(value) {
-  try { localStorage.setItem(NAME_KEY, String(value || '').trim().slice(0, 40)); } catch { /* storage unavailable */ }
-}
-
 function readDevotionalNote(lessonNumber) {
   try { return localStorage.getItem(getDevotionalNoteKey(lessonNumber)) || ''; } catch { return ''; }
 }
 
 function writeDevotionalNote(lessonNumber, value) {
-  try { localStorage.setItem(getDevotionalNoteKey(lessonNumber), String(value || '').slice(0, 1200)); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(getDevotionalNoteKey(lessonNumber), String(value || '').slice(0, 1200)); } catch { /* ignore */ }
 }
 
 function writeLocalScores(scores) {
-  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(scores.slice(0, 50))); } catch { /* storage unavailable */ }
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(scores.slice(0, 50))); } catch { /* ignore */ }
 }
 
 function mergeScores(...lists) {
@@ -513,9 +922,15 @@ function mergeScores(...lists) {
   lists.flat().forEach((item) => {
     if (!item?.displayName) return;
     if (item.quizId && item.quizId !== QUIZ_ID) return;
-    const normalized = { ...item, participantId: item.participantId || slugify(item.displayName), score: Number(item.score || 0) };
+    const normalized = {
+      ...item,
+      participantId: item.participantId || slugify(item.displayName),
+      score: Number(item.score || 0),
+    };
     const current = byParticipant.get(normalized.participantId);
-    if (!current || normalized.score > current.score || (normalized.score === current.score && Number(normalized.updatedAt || 0) > Number(current.updatedAt || 0))) byParticipant.set(normalized.participantId, normalized);
+    if (!current || normalized.score > current.score || (normalized.score === current.score && Number(normalized.updatedAt || 0) > Number(current.updatedAt || 0))) {
+      byParticipant.set(normalized.participantId, normalized);
+    }
   });
   return [...byParticipant.values()].sort((a, b) => Number(b.score) - Number(a.score) || Number(a.updatedAt || 0) - Number(b.updatedAt || 0));
 }
