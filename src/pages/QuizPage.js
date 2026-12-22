@@ -90,6 +90,7 @@ const DEVOTIONALS = [
     title: 'A singularidade da visão bíblica do tempo e da história',
     reference: 'Apocalipse 21:1; Romanos 8:18',
     verse: '“Eis que faço novas todas as coisas.” (Ap 21:5)',
+    quote: '“A história não caminha para o acaso; ela caminha nas mãos soberanas do Deus que promete restaurar todas as coisas.”',
     text: 'A Bíblia apresenta a História como uma jornada linear, conduzida pela soberania de Deus. Cristo é o centro dessa história, e o verdadeiro progresso aparece no crescimento espiritual, no conhecimento de Deus e na expansão do Seu Reino. A promessa de um novo céu e uma nova terra sustenta nossa esperança.',
     practice: 'Hoje, escolha uma atitude de santidade e esperança que aponte para o futuro de Deus.',
   },
@@ -98,6 +99,7 @@ const DEVOTIONALS = [
     title: 'A tecnologia no contexto bíblico',
     reference: 'Provérbios 8:12',
     verse: '“Depois, falou o Senhor a Moisés, dizendo: Eis que eu tenho chamado por nome a Bezalel [...] e o enchi do Espírito de Deus, e de sabedoria, e de entendimento, e de Ciência em todo artifício.” (Êx 31:1-3)',
+    quote: '“Toda habilidade técnica, quando entregue nas mãos de Deus, torna-se instrumento de serviço, beleza e adoração.”',
     text: 'A Bíblia é uma janela para o passado e mostra como agricultura, metalurgia, construção, escrita e comunicação oral moldaram a vida no Oriente Médio antigo. O Templo de Salomão exigiu planejamento, organização e domínio técnico, enquanto a Palavra foi preservada e transmitida entre gerações.',
     practice: 'Use hoje uma habilidade ou ferramenta como um dom para servir alguém e glorificar a Deus.',
   },
@@ -106,7 +108,8 @@ const DEVOTIONALS = [
     title: 'Ciência e fé: aliadas ou rivais?',
     reference: 'Daniel 12:3-4',
     verse: '“Pela fé, entendemos que os mundos, pela palavra de Deus, foram criados; de maneira que aquilo que se vê não foi feito do que é aparente.” (Hb 11:3)',
-    text: 'A leitura semanal conduz da criação revelada nos céus (Sl 19.1-4) à percepção dos atributos invisíveis de Deus (Rm 1.20), à fé que sustenta o conhecimento (Hb 11.1-3), ao crescimento em Ciência e virtude (2Pe 1.5,6), ao cuidado com filosofias vazias (Cl 2.8) e ao amor ao próximo como princípio ético (Mt 22.39). Ciência e fé podem caminhar juntas: a Ciência investiga o “como”, enquanto a fé revela o “porquê” e o propósito do Criador.',
+    quote: '“A Ciência investiga o como da criação; a fé revela o porquê e nos conduz ao coração do Criador.”',
+    text: 'A leitura semanal conduz da criação revelada nos céus (Sl 19.1-4) à percepção dos atributos invisíveis de Deus (Rm 1.20), à fé que sustenta o conhecimento (Hb 11.1-3), ao crescimento em Ciência e virtude (2Pe 1.5,6), ao cuidado com filosofias vazias (Cl 2.8) e ao amor ao próximo como princípio ético (Mt 22.39). Ciência e fé podem caminhar juntas sob a verdade da Palavra.',
     practice: 'Leia o texto do dia, agradeça a Deus pela criação e pense em como o conhecimento pode servir ao próximo e glorificar o Criador.',
   },
   {
@@ -114,6 +117,7 @@ const DEVOTIONALS = [
     title: 'A evolução das ferramentas',
     reference: '1 Reis 7:9',
     verse: '“Tudo quanto fizerdes, fazei-o para a glória de Deus.” (1Co 10:31)',
+    quote: '“Criar e inovar refletem a imagem de Deus em nós, mas o caráter de quem usa a ferramenta define o seu fruto.”',
     text: 'A capacidade de criar e inovar é uma expressão da imagem de Deus. Bezalel recebeu habilidade para construir o Tabernáculo, mostrando que arte e técnica podem ser graça comum. Entretanto, a tecnologia é ambígua: pode promover o bem ou ser usada para destruição, dependendo do caráter de quem a utiliza.',
     practice: 'Antes de usar uma tecnologia, pergunte: isto edifica, serve ao bem comum e honra a Deus?',
   },
@@ -122,6 +126,7 @@ const DEVOTIONALS = [
     title: 'Inteligência artificial e criação divina',
     reference: 'Salmo 139:6',
     verse: '“Criou Deus, pois, o homem à sua imagem, à imagem de Deus o criou.” (Gn 1:27)',
+    quote: '“Máquinas podem processar dados em segundos, mas somente o ser humano carrega a imagem de Deus e a capacidade de amar.”',
     text: 'A inteligência artificial pode simular funções cognitivas e processar muitos dados, mas continua sendo uma ferramenta criada por pessoas. A dignidade humana é singular porque inclui racionalidade, criatividade, espiritualidade e relacionamento com Deus. Nenhuma máquina substitui o amor genuíno ou a Imago Dei.',
     practice: 'Use a IA com honestidade, justiça e responsabilidade, sem diminuir o valor de nenhuma pessoa.',
   },
@@ -130,6 +135,7 @@ const DEVOTIONALS = [
     title: 'Tecnologia e ética cristã',
     reference: 'Romanos 14:21',
     verse: '“E tudo quanto fizerdes, fazei-o de todo o coração, como para o Senhor e não para homens.” (Cl 3:23-24)',
+    quote: '“A verdadeira liberdade digital não é fazer tudo o que a tela permite, mas escolher o que honra a Cristo.”',
     text: 'A tecnologia não é boa ou má por si só; o uso é orientado pelas motivações e pelos impactos. O amor ao próximo, a mordomia da criação, a busca da verdade e o bem comum devem guiar nossas escolhas. Isso inclui evitar difamação, cyberbullying, desinformação e dependência.',
     practice: 'Revise uma atitude digital e troque uma reação impulsiva por uma resposta sábia e edificante.',
   },
@@ -138,6 +144,7 @@ const DEVOTIONALS = [
     title: 'Comunicação digital e evangelização',
     reference: 'Atos 1:8',
     verse: '“E disse-lhes: Ide por todo o mundo, pregai o Evangelho a toda criatura.” (Mc 16:15)',
+    quote: '“As redes podem levar a mensagem longe, mas é a vida transformada que dá peso e verdade ao Evangelho.”',
     text: 'As plataformas digitais ampliam o alcance da Igreja e podem levar o Evangelho a pessoas distantes. Porém, velocidade não deve produzir superficialidade. Conteúdo relevante, verdade, mansidão e relacionamento presencial continuam essenciais para uma comunicação cristã autêntica.',
     practice: 'Compartilhe uma mensagem que edifique alguém e procure também fortalecer um relacionamento presencial.',
   },
@@ -146,6 +153,7 @@ const DEVOTIONALS = [
     title: 'A biotecnologia e a santidade da vida',
     reference: 'Salmo 139:13-16',
     verse: '“Pois tu formaste o meu interior, tu me teceste no seio de minha mãe.” (Sl 139:13-14)',
+    quote: '“Cada vida humana é obra cuidadosa das mãos de Deus e carrega dignidade sagrada desde o primeiro instante.”',
     text: 'Avanços como terapias genéticas podem aliviar o sofrimento e cuidar da saúde. Ao mesmo tempo, manipulação genética, reprodução assistida e descarte de embriões exigem discernimento. A vida humana tem dignidade desde a concepção, e a Ciência deve ser praticada com sabedoria, humildade e respeito ao Criador.',
     practice: 'Ore por sabedoria para defender a vida e tratar cada pessoa com compaixão e dignidade.',
   },
@@ -154,6 +162,7 @@ const DEVOTIONALS = [
     title: 'Privacidade e controle no mundo digital',
     reference: 'Levítico 19:16',
     verse: '“Para onde me irei do teu Espírito, ou para onde fugirei da tua face?” (Sl 139:7-8)',
+    quote: '“Enquanto o olhar de Deus protege e acolhe, a ética cristã nos chama a guardar a intimidade e a dignidade do próximo.”',
     text: 'A vigilância tecnológica e a coleta massiva de dados podem invadir a intimidade e ameaçar a liberdade. O olhar de Deus é perfeito e amoroso; já o controle humano sem ética pode manipular e oprimir. Justiça, transparência, consentimento e respeito ao próximo são indispensáveis.',
     practice: 'Confira as permissões de um aplicativo e escolha proteger seus dados e os dados de outras pessoas.',
   },
@@ -162,6 +171,7 @@ const DEVOTIONALS = [
     title: 'Os perigos da idolatria tecnológica',
     reference: '1 Coríntios 10:14',
     verse: '“Portanto, meus amados, fugi da idolatria.” (1Co 10:14)',
+    quote: '“A tecnologia foi criada para servir à vida; quando ela domina nosso tempo e paz, é hora de devolver o trono a Cristo.”',
     text: 'A tecnologia se torna um ídolo quando ocupa o lugar de Deus, domina o tempo e promete uma realização que só Cristo pode oferecer. Consumo, validação por curtidas e dependência digital podem afastar a pessoa da comunhão e do propósito. A ferramenta deve servir à vida, e não escravizar o coração.',
     practice: 'Separe um período sem telas para buscar a Deus e estar presente com sua família ou comunidade.',
   },
@@ -170,6 +180,7 @@ const DEVOTIONALS = [
     title: 'As profecias apocalípticas e os avanços tecnológicos',
     reference: 'Apocalipse 13:15-18',
     verse: '“Eis que faço novas todas as coisas.” (Ap 21:5)',
+    quote: '“O futuro não pertence ao medo nem às máquinas; o futuro pertence a Cristo, que conduz a História em vitória.”',
     text: 'As profecias devem ser estudadas com reverência, contexto e humildade. A tecnologia pode criar estruturas de comunicação, vigilância e controle que tornam certos cenários plausíveis, mas não determina o futuro. A mensagem central do Apocalipse é esperança: Deus conduz a História, Cristo vence e o povo é chamado a perseverar.',
     practice: 'Troque o medo do futuro por uma ação fiel hoje: ore, sirva e viva com propósito.',
   },
@@ -192,7 +203,7 @@ const LESSON_KEYWORDS = {
 const DEVOTIONAL_DETAILS = {
   1: { context: 'Hoje você vai olhar para a História com os olhos da esperança bíblica: Deus não abandonou a criação e conduz todas as coisas para a restauração em Cristo.', reflection: 'O progresso que Deus deseja começa dentro de nós: conhecer Sua Palavra, amadurecer na fé e viver de modo coerente com a esperança.', questions: ['Onde tenho procurado segurança para o futuro?', 'Que atitude de santidade posso praticar hoje?', 'Como minha esperança pode encorajar alguém?'], prayer: 'Senhor, firma meu coração na Tua promessa e ensina-me a viver o presente com esperança e fidelidade.' },
   2: { context: 'A revista mostra que ferramentas, construção, escrita e comunicação já faziam parte da vida bíblica. A questão não é fugir da técnica, mas consagrá-la ao serviço.', reflection: 'Deus pode usar sua habilidade profissional, criatividade e ferramentas simples para abençoar pessoas e preservar a verdade.', questions: ['Que habilidade Deus me deu?', 'Como posso usá-la para servir?', 'Minha forma de comunicar transmite verdade?'], prayer: 'Deus, recebe minhas habilidades e guia minhas mãos para que tudo o que eu fizer sirva ao bem e glorifique o Teu nome.' },
-  3: { context: 'A leitura semanal começa contemplando os céus que declaram a Glória de Deus e segue mostrando que Seus atributos são percebidos na criação. Depois, a fé fundamenta o que não vemos, a Ciência é acrescentada à virtude, as filosofias vazias são rejeitadas e o amor ao próximo orienta o uso do conhecimento.', reflection: 'Aprender não diminui a fé. A sabedoria nasce quando observação, conhecimento, humildade e amor caminham juntos sob a verdade da Palavra.', questions: ['O que a leitura de hoje revela sobre o Criador?', 'Como posso acrescentar conhecimento à minha fé?', 'Que atitude de amor ao próximo deve orientar o uso do que aprendi?'], prayer: 'Senhor, ajuda Tua Igreja a dialogar com a Ciência sem abandonar a Verdade da Palavra. Dá-nos mente aberta, humildade e amor para usar todo conhecimento para a Tua Glória e para o bem do próximo.' },
+  3: { context: 'A leitura semanal começa contemplando os céus que declaram a Glória de Deus e segue mostrando que Seus atributos são percebidos na criação. Depois, a fé fundamenta o que não vemos e o amor ao próximo orienta o uso do conhecimento.', reflection: 'Aprender não diminui a fé. A sabedoria nasce quando observação, conhecimento, humildade e amor caminham juntos sob a verdade da Palavra.', questions: ['O que a leitura de hoje revela sobre o Criador?', 'Como posso acrescentar conhecimento à minha fé?', 'Que atitude de amor ao próximo deve orientar o uso do que aprendi?'], prayer: 'Senhor, ajuda Tua Igreja a dialogar com a Ciência sem abandonar a Verdade da Palavra. Dá-nos humildade e amor para usar todo conhecimento para a Tua Glória.' },
   4: { context: 'De ferramentas antigas às tecnologias atuais, a capacidade de criar revela parte da criatividade recebida de Deus. Toda inovação também exige discernimento.', reflection: 'Antes de perguntar se posso usar algo, pergunte se isso edifica, protege pessoas e honra a Deus.', questions: ['Que tecnologia facilita meu serviço?', 'Que uso precisa de limite?', 'Quem pode ser afetado pela minha escolha?'], prayer: 'Pai, dá-me criatividade com domínio próprio e ajuda-me a escolher aquilo que promove vida e justiça.' },
   5: { context: 'A inteligência artificial pode acelerar tarefas, mas não possui a dignidade, a consciência moral e o relacionamento com Deus que pertencem ao ser humano.', reflection: 'Nenhum algoritmo define o valor de uma pessoa. A Imago Dei não pode ser automatizada, copiada ou substituída.', questions: ['Tenho tratado pessoas como números?', 'Onde preciso ser mais transparente ao usar IA?', 'Como posso proteger quem é mais vulnerável?'], prayer: 'Senhor, preserva em mim o respeito pela dignidade humana e dá-me honestidade para usar a tecnologia.' },
   6: { context: 'A ética cristã olha para motivações e consequências. Verdade, justiça, amor ao próximo e domínio próprio devem acompanhar cada escolha digital.', reflection: 'Liberdade não é fazer tudo o que uma ferramenta permite; é escolher o que edifica mesmo quando ninguém está observando.', questions: ['Minha fala digital edifica?', 'Que hábito precisa ser interrompido?', 'Como posso reparar um dano causado?'], prayer: 'Deus, guarda minhas palavras e escolhas. Que minha presença digital seja marcada por verdade, graça e responsabilidade.' },
@@ -219,6 +230,8 @@ const WEEKLY_READINGS = {
 
 const FULL_PASSAGE_ROUTES = { 1: 'REV:21:1', 2: 'PRO:8:12', 3: 'HEB:11:1', 4: '1CO:10:31', 5: 'GEN:1:27', 6: 'COL:3:23', 7: 'ACT:1:8', 8: 'PSA:139:13', 9: 'PSA:139:7', 10: '1CO:10:14', 11: 'REV:21:1' };
 
+const STEP_LABELS = ['Citação', 'Passagem', 'Devocional', 'Diário', 'Oração', 'Questionário'];
+
 let scoresUnsubscribe;
 let latestMergedScores = [];
 
@@ -226,6 +239,26 @@ function stopNarration() {
   try {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   } catch { /* ignore */ }
+}
+
+function speakText(text, rate, { onStart, onProgress, onEnd, onUnsupported }) {
+  if (!('speechSynthesis' in window)) {
+    onUnsupported?.();
+    return;
+  }
+  stopNarration();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'pt-BR';
+  utter.rate = rate || 1;
+  utter.onstart = () => onStart?.();
+  utter.onboundary = (ev) => {
+    if (text.length > 0) {
+      onProgress?.(Math.min(100, Math.round((ev.charIndex / text.length) * 100)));
+    }
+  };
+  utter.onend = () => onEnd?.();
+  utter.onerror = () => onEnd?.();
+  window.speechSynthesis.speak(utter);
 }
 
 export function renderQuiz(root, navigate, route = 'devotional') {
@@ -327,12 +360,12 @@ function showIntro(root, requestedLesson = 0) {
 
   stage.innerHTML = `
     <article class="quiz-card quiz-intro-card plan-start-card ebd-intro-pro">
-      <div class="ebd-intro-badge">Devocional Diário · Revista EBD</div>
-      <h2>Estudo diário com constância</h2>
-      <p class="plan-lead">Leia o devocional completo da revista, ouça a reflexão guiada, responda ao questionário e acumule pontos no ranking mensal da Mocidade Zuriel.</p>
+      <div class="ebd-intro-badge">Rotina Guiada · Estilo Glorify</div>
+      <h2>Seu momento diário com Deus</h2>
+      <p class="plan-lead">6 passos calmos e focados: citação de abertura, passagem bíblica, devocional com áudio, diário de reflexão, oração guiada e questionário da EBD.</p>
 
       <div class="devotional-path">
-        <strong>Escolha ou continue uma lição</strong>
+        <strong>Escolha a lição da revista</strong>
         <div class="devotional-dots" aria-label="Lições disponíveis">
           ${DEVOTIONALS.map((item, index) => {
             const unlocked = availableIndexes.includes(index);
@@ -342,14 +375,14 @@ function showIntro(root, requestedLesson = 0) {
       </div>
 
       <div class="plan-steps">
-        <div><span>${icon('book')}</span><strong>Estude</strong><small>Áudio, texto e palavra-chave</small></div>
-        <div><span>${icon('heart')}</span><strong>Pratique</strong><small>Meditação, desafio e oração</small></div>
-        <div><span>${icon('award')}</span><strong>Pontue</strong><small>Questionário + ofensiva</small></div>
+        <div><span>${icon('book')}</span><strong>Passagem</strong><small>Leitura limpa e guiada</small></div>
+        <div><span>${icon('heart')}</span><strong>Devocional</strong><small>Áudio, diário e oração</small></div>
+        <div><span>${icon('award')}</span><strong>Ofensiva</strong><small>+50 pts no ranking</small></div>
       </div>
 
       <label class="quiz-name-label" for="quiz-participant-name">Seu nome para a ofensiva e o ranking</label>
       <input id="quiz-participant-name" class="quiz-name-input" type="text" maxlength="40" autocomplete="name" placeholder="Digite seu nome (ex.: Victor)" value="${escapeHtml(savedName)}" />
-      <button class="ebd-cta-red-full" type="button" data-start-quiz>Abrir Devocional da Lição ${firstLesson.lesson} ${icon('arrow')}</button>
+      <button class="ebd-cta-red-full" type="button" data-start-quiz>Iniciar Rotina · Lição ${firstLesson.lesson} ${icon('arrow')}</button>
       ${nextLocked ? `<p class="quiz-release-note">Próximo devocional: Lição ${nextLocked.lesson} libera em ${formatReleaseDate(nextLocked.lesson)}.</p>` : '<p class="quiz-release-note">Todas as 11 lições deste trimestre já estão liberadas.</p>'}
     </article>
   `;
@@ -364,7 +397,7 @@ function showIntro(root, requestedLesson = 0) {
       if (p >= 0) {
         chosenPos = p;
         stage.querySelectorAll('[data-pick-lesson]').forEach((el) => el.classList.toggle('active', el === btn));
-        startBtn.innerHTML = `Abrir Devocional da Lição ${lessonNum} ${icon('arrow')}`;
+        startBtn.innerHTML = `Iniciar Rotina · Lição ${lessonNum} ${icon('arrow')}`;
       }
     });
   });
@@ -391,7 +424,6 @@ function showIntro(root, requestedLesson = 0) {
 function startDevotional(root, displayName, availableIndexes = getAvailableIndexes(), position = 0) {
   const safeIndexes = availableIndexes.length ? availableIndexes : [0];
   const safePosition = Math.min(Math.max(position, 0), safeIndexes.length - 1);
-  // Default readingDay to current weekday (Mon=0..Sat=5)
   const dow = new Date().getDay();
   const defaultDay = dow >= 1 && dow <= 6 ? dow - 1 : 0;
   const state = {
@@ -400,17 +432,18 @@ function startDevotional(root, displayName, availableIndexes = getAvailableIndex
     position: safePosition,
     index: safeIndexes[safePosition],
     readingDay: defaultDay,
+    step: 0, // 0=Quote, 1=Passage, 2=Devotional, 3=Journal, 4=Prayer, 5=Quiz
     selected: null,
     answered: false,
   };
-  renderDevotional(root, state);
+  renderGlorifyStep(root, state);
 }
 
 function getDailyDevotional(devotional, detail, reading) {
   const [day, reference, focus] = reading || ['Hoje', devotional.reference, devotional.title];
   return {
-    context: `A leitura de ${day}-feira é ${reference}. Leia a passagem com atenção, observando o que ela revela sobre ${focus.toLowerCase()} Esse estudo faz parte da caminhada semanal da Lição ${devotional.lesson}.`,
-    reflection: `Depois de meditar em ${reference}, traga o tema da lição para a sua rotina: ${focus} Pergunte ao Senhor como essa verdade fortalece suas decisões hoje.`,
+    context: `A leitura de ${day}-feira é ${reference}. Observe com calma o que essa passagem revela sobre ${focus.toLowerCase()} Esse estudo acompanha a Lição ${devotional.lesson} da revista.`,
+    reflection: `Depois de meditar em ${reference}, traga o tema da lição para a sua rotina: ${focus} Pergunte ao Senhor qual passo prático de fé essa Palavra pede hoje.`,
     questions: detail.questions || [`O que ${reference} revela sobre Deus?`, 'Que atitude prática essa passagem pede de mim hoje?'],
     prayer: detail.prayer,
   };
@@ -430,325 +463,412 @@ async function loadFullChapter(target, reading) {
   }
 }
 
-function renderDevotional(root, state) {
+function renderStoryHeader(state, devotional, prefs) {
+  return `
+    <div class="glorify-progress-bars" role="progressbar" aria-valuenow="${state.step + 1}" aria-valuemin="1" aria-valuemax="6" aria-label="Etapa ${state.step + 1} de 6">
+      ${STEP_LABELS.map((label, idx) => `
+        <button type="button" class="glorify-bar-seg ${idx < state.step ? 'is-done' : idx === state.step ? 'is-now' : ''}" data-jump-step="${idx}" title="Ir para ${label}" aria-label="${label}">
+          <span></span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="glorify-step-meta">
+      <span class="glorify-step-tag">Etapa ${state.step + 1} de 6 · ${STEP_LABELS[state.step]}</span>
+      <div class="glorify-meta-tools">
+        <button type="button" class="glorify-mini-btn" data-cycle-font title="Ajustar tamanho do texto">Aa</button>
+        <button type="button" class="glorify-mini-btn" data-change-lesson title="Trocar lição">Lição ${devotional.lesson}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderGlorifyStep(root, state) {
   stopNarration();
+  const stage = root.querySelector('[data-quiz-stage]');
   const devotional = DEVOTIONALS[state.index];
-  const detail = DEVOTIONAL_DETAILS[devotional.lesson] || { context: devotional.text, reflection: devotional.practice, questions: ['O que Deus está me ensinando?', 'Como praticarei isso hoje?'], prayer: 'Senhor, ajuda-me a viver a Tua Palavra.' };
+  const detail = DEVOTIONAL_DETAILS[devotional.lesson] || { context: devotional.text, reflection: devotional.practice, questions: ['O que Deus está me ensinando?'], prayer: 'Senhor, ajuda-me a viver a Tua Palavra.' };
   const keyword = LESSON_KEYWORDS[devotional.lesson] || LESSON_KEYWORDS[11];
   const weekly = WEEKLY_READINGS[devotional.lesson] || [];
   const reading = weekly[state.readingDay] || weekly[0];
   const daily = getDailyDevotional(devotional, detail, reading);
   const passageRoute = reading?.[3] || FULL_PASSAGE_ROUTES[devotional.lesson] || '';
-  const stage = root.querySelector('[data-quiz-stage]');
-  const noteKey = getDevotionalNoteKey(devotional.lesson);
   const prefs = readReaderPrefs();
+  const noteKey = getDevotionalNoteKey(devotional.lesson);
+
+  let stepBody = '';
+
+  if (state.step === 0) {
+    // STEP 1: GLORIFY MINIMALIST OPENING QUOTE
+    stepBody = `
+      <div class="glorify-quote-stage">
+        <span class="glorify-kicker">Preparação · Lição ${String(devotional.lesson).padStart(2, '0')} · ${escapeHtml(reading?.[0] || 'Hoje')}</span>
+        <svg class="glorify-quote-mark" width="38" height="30" viewBox="0 0 38 30" fill="currentColor" aria-hidden="true"><path d="M15.6 0C6.8 3.6 0 11.4 0 20.6 0 26.2 3.8 30 8.8 30c4.8 0 8.4-3.5 8.4-8.2 0-4.4-3.2-7.8-7.4-8.1.9-3.9 3.7-7.4 8.2-9.6L15.6 0zm20.2 0C27 3.6 20.2 11.4 20.2 20.6c0 5.6 3.8 9.4 8.8 9.4 4.8 0 8.4-3.5 8.4-8.2 0-4.4-3.2-7.8-7.4-8.1.9-3.9 3.7-7.4 8.2-9.6L35.8 0z"/></svg>
+        <blockquote class="glorify-big-quote">${escapeHtml(devotional.quote || devotional.verse)}</blockquote>
+        <p class="glorify-quote-topic">${escapeHtml(devotional.title)}</p>
+        <div class="glorify-quote-chips">
+          <span>6 min de rotina</span>
+          <span>${escapeHtml(reading?.[1] || devotional.reference)}</span>
+        </div>
+      </div>
+      <div class="glorify-nav-footer">
+        <button class="ebd-cta-red-full" type="button" data-next-step>Começar Passagem Bíblica ${icon('arrow')}</button>
+      </div>
+    `;
+  } else if (state.step === 1) {
+    // STEP 2: GLORIFY CLEAN SCRIPTURE PASSAGE
+    stepBody = `
+      <div class="glorify-body-pane">
+        <div class="glorify-pane-head">
+          <small>Passagem Bíblica · ${escapeHtml(reading?.[0] || 'Hoje')}</small>
+          <h2>${escapeHtml(reading?.[1] || devotional.reference)}</h2>
+          <p>${escapeHtml(reading?.[2] || devotional.title)}</p>
+        </div>
+
+        <div class="ebd-day-pills" role="tablist" aria-label="Escolher dia da semana">
+          ${weekly.map(([day, ref], idx) => `
+            <button type="button" class="ebd-day-pill ${idx === state.readingDay ? 'is-active' : ''}" data-reading-day="${idx}">
+              <b>${day}</b>
+              <small>${ref}</small>
+            </button>
+          `).join('')}
+        </div>
+
+        <blockquote class="ebd-verse-hero">
+          <small>Texto Áureo da Lição</small>
+          <p>${escapeHtml(devotional.verse)}</p>
+          <div class="ebd-verse-footer">
+            <span>${escapeHtml(devotional.reference)}</span>
+            ${passageRoute ? `<a class="ebd-bible-jump" href="/#bible:${passageRoute}">${icon('book')} Abrir na Bíblia</a>` : ''}
+          </div>
+        </blockquote>
+
+        <section class="glorify-chapter-box">
+          <div class="devotional-chapter-content" data-full-chapter>
+            <p class="devotional-chapter-loading">Carregando o capítulo completo...</p>
+          </div>
+        </section>
+      </div>
+      <div class="glorify-nav-footer is-split">
+        <button class="glorify-back-btn" type="button" data-prev-step>${icon('arrow-left')} Voltar</button>
+        <button class="ebd-cta-red-full" type="button" data-next-step>Ir para o Devocional ${icon('arrow')}</button>
+      </div>
+    `;
+  } else if (state.step === 2) {
+    // STEP 3: GLORIFY GUIDED DEVOTIONAL + AUDIO
+    stepBody = `
+      <div class="glorify-body-pane">
+        <div class="glorify-pane-head">
+          <small>Devocional Guiado · Revista EBD</small>
+          <h2>${escapeHtml(devotional.title)}</h2>
+        </div>
+
+        <div class="ebd-audio-card" data-audio-card>
+          <div class="ebd-audio-row">
+            <button class="ebd-play-btn" type="button" data-toggle-audio aria-label="Ouvir devocional guiado">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-play-icon><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <div class="ebd-audio-meta">
+              <strong>Ouvir reflexão guiada</strong>
+              <small>Narração em áudio · Lição ${devotional.lesson}</small>
+            </div>
+            <button type="button" class="ebd-tb-chip" data-cycle-rate>${prefs.speechRate}x</button>
+          </div>
+          <div class="ebd-audio-scrub">
+            <span data-audio-status>Toque para ouvir</span>
+            <div class="ebd-scrub-track"><div class="ebd-scrub-fill" data-scrub-fill></div></div>
+            <div class="ebd-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <section class="ebd-article-card">
+          <h3>${icon('book')} Contexto da Revista</h3>
+          <p>${escapeHtml(devotional.text)}</p>
+          <p>${escapeHtml(daily.context)}</p>
+        </section>
+
+        <section class="ebd-keyword-card">
+          <div class="ebd-kw-head">
+            <small>Palavra-Chave do Estudo</small>
+            <span>${escapeHtml(keyword.lang)}</span>
+          </div>
+          <strong>${escapeHtml(keyword.term)}</strong>
+          <p>${escapeHtml(keyword.meaning)}</p>
+        </section>
+
+        <section class="ebd-article-card">
+          <h3>${icon('heart')} Aplicação na Semana</h3>
+          <p>${escapeHtml(detail.reflection)}</p>
+          <p>${escapeHtml(daily.reflection)}</p>
+        </section>
+      </div>
+      <div class="glorify-nav-footer is-split">
+        <button class="glorify-back-btn" type="button" data-prev-step>${icon('arrow-left')} Voltar</button>
+        <button class="ebd-cta-red-full" type="button" data-next-step>Ir para Reflexão e Diário ${icon('arrow')}</button>
+      </div>
+    `;
+  } else if (state.step === 3) {
+    // STEP 4: GLORIFY PROMPTED REFLECTION & PERSONAL JOURNAL
+    stepBody = `
+      <div class="glorify-body-pane">
+        <div class="glorify-pane-head">
+          <small>Reflexão &amp; Diário Pessoal</small>
+          <h2>O que Deus falou com você, ${escapeHtml(state.displayName)}?</h2>
+          <p>Reserve um minuto para refletir com sinceridade e registrar sua anotação.</p>
+        </div>
+
+        <section class="ebd-meditation-card">
+          <h3>${icon('award')} Perguntas para Meditar</h3>
+          <ol class="ebd-med-list">
+            ${daily.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}
+          </ol>
+          <div class="ebd-journal-box">
+            <label for="devotional-note-${devotional.lesson}">Diário de ${escapeHtml(state.displayName)} (privado neste aparelho)</label>
+            <textarea id="devotional-note-${devotional.lesson}" data-devotional-note data-note-key="${noteKey}" maxlength="1200" placeholder="Escreva uma frase, decisão ou pedido de oração...">${escapeHtml(readDevotionalNote(devotional.lesson))}</textarea>
+            <small data-devotional-note-status>Salvo automaticamente neste aparelho</small>
+          </div>
+        </section>
+
+        <section class="ebd-challenge-card">
+          <small>Desafio Prático de Hoje</small>
+          <p>${escapeHtml(devotional.practice)}</p>
+        </section>
+      </div>
+      <div class="glorify-nav-footer is-split">
+        <button class="glorify-back-btn" type="button" data-prev-step>${icon('arrow-left')} Voltar</button>
+        <button class="ebd-cta-red-full" type="button" data-next-step>Ir para a Oração Guiada ${icon('arrow')}</button>
+      </div>
+    `;
+  } else if (state.step === 4) {
+    // STEP 5: GLORIFY SERENE GUIDED PRAYER
+    stepBody = `
+      <div class="glorify-prayer-stage">
+        <span class="glorify-kicker">Oração Guiada · Momento de Silêncio</span>
+        <h2>Converse com Deus</h2>
+        <blockquote class="glorify-prayer-quote">“${escapeHtml(daily.prayer)}”</blockquote>
+        <button class="glorify-audio-pill" type="button" data-toggle-prayer-audio>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" data-prayer-icon><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span data-prayer-audio-label>Ouvir oração guiada</span>
+        </button>
+        <p class="glorify-prayer-hint">Respire fundo, apresente seu dia ao Senhor e avance para concluir o questionário da lição.</p>
+      </div>
+      <div class="glorify-nav-footer is-split">
+        <button class="glorify-back-btn" type="button" data-prev-step>${icon('arrow-left')} Voltar</button>
+        <button class="ebd-cta-red-full" type="button" data-next-step>Responder Questionário · +${POINTS_PER_QUESTION} PTS ${icon('arrow')}</button>
+      </div>
+    `;
+  } else {
+    // STEP 6: QUIZ QUESTION
+    const question = QUESTIONS[state.index];
+    stepBody = `
+      <div class="glorify-body-pane">
+        <div class="ebd-quiz-top">
+          <span class="ebd-dev-pill">Questionário · Lição ${question.lesson}</span>
+          <strong>+${POINTS_PER_QUESTION} PTS</strong>
+        </div>
+        <div class="ebd-quiz-feedback" data-quiz-feedback hidden></div>
+        <div class="ebd-quiz-qbox">
+          <small>Fixação do Devocional de Hoje</small>
+          <h2>${escapeHtml(question.text)}</h2>
+        </div>
+        <div class="ebd-quiz-options" role="radiogroup" aria-label="Alternativas">
+          ${question.options.map((option, index) => `
+            <button class="ebd-quiz-opt" type="button" role="radio" aria-checked="false" data-option="${index}">
+              <span class="ebd-opt-ltr">${String.fromCharCode(65 + index)}</span>
+              <span class="ebd-opt-txt">${escapeHtml(option)}</span>
+              <span class="ebd-opt-tag" hidden>+${POINTS_PER_QUESTION} PTS</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="glorify-nav-footer is-split">
+        <button class="glorify-back-btn" type="button" data-prev-step>${icon('arrow-left')} Oração</button>
+        <button class="ebd-cta-red-full" type="button" data-finish-ofensiva disabled>Registrar Ofensiva ${icon('arrow')}</button>
+      </div>
+    `;
+  }
 
   stage.innerHTML = `
-    <article class="quiz-card devotional-card ebd-dev-advanced font-${prefs.fontSize}">
-      <!-- Banner Editorial da Lição -->
-      <header class="ebd-dev-banner">
-        <div class="ebd-dev-banner-top">
-          <span class="ebd-dev-pill">Revista EBD · Lição ${String(devotional.lesson).padStart(2, '0')} · ${escapeHtml(reading?.[0] || 'Hoje')}</span>
-          <button class="ebd-dev-switch-btn" type="button" data-change-lesson>Trocar lição</button>
-        </div>
-        <h2>${escapeHtml(devotional.title)}</h2>
-        <p>4º Trimestre · Fé, Tecnologia e Propósito · ${escapeHtml(reading?.[1] || devotional.reference)}</p>
-      </header>
-
-      <!-- Barra Guiada de 5 Etapas -->
-      <div class="ebd-stepper" aria-label="Etapas do devocional">
-        <span class="ebd-step is-done"><b>✓</b>Leitura</span>
-        <span class="ebd-step is-now"><b>2</b>Estudo</span>
-        <span class="ebd-step"><b>3</b>Reflexão</span>
-        <span class="ebd-step"><b>4</b>Desafio</span>
-        <span class="ebd-step"><b>5</b>Oração</span>
-      </div>
-
-      <!-- Controles de Leitura (Aa / Velocidade Áudio / Tempo) -->
-      <div class="ebd-reader-toolbar">
-        <div class="ebd-tb-group">
-          <button class="ebd-tb-chip" type="button" data-cycle-font>Aa ${prefs.fontSize === 'sm' ? 'Pequeno' : prefs.fontSize === 'lg' ? 'Grande' : 'Médio'}</button>
-          <button class="ebd-tb-chip" type="button" data-cycle-rate>${prefs.speechRate}x Áudio</button>
-        </div>
-        <span class="ebd-tb-chip ebd-tb-muted">6 min de estudo</span>
-      </div>
-
-      <!-- Player de Áudio Guiado (Web Speech pt-BR) -->
-      <div class="ebd-audio-card" data-audio-card>
-        <div class="ebd-audio-row">
-          <button class="ebd-play-btn" type="button" data-toggle-audio aria-label="Ouvir devocional guiado">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" data-play-icon><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          </button>
-          <div class="ebd-audio-meta">
-            <strong data-audio-label>Ouvir devocional guiado da revista</strong>
-            <small>Narração · Lição ${devotional.lesson} · Mocidade Zuriel</small>
-          </div>
-          <div class="ebd-eq" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-        <div class="ebd-audio-scrub">
-          <span data-audio-status>Toque para ouvir</span>
-          <div class="ebd-scrub-track"><div class="ebd-scrub-fill" data-scrub-fill></div></div>
-          <span>${prefs.speechRate}x</span>
-        </div>
-      </div>
-
-      <!-- Seletor de Dia da Semana (Seg a Sáb) -->
-      <div class="ebd-day-pills" role="tablist" aria-label="Leitura semanal">
-        ${weekly.map(([day, ref], idx) => `
-          <button type="button" class="ebd-day-pill ${idx === state.readingDay ? 'is-active' : ''}" data-reading-day="${idx}">
-            <b>${day}</b>
-            <small>${ref}</small>
-          </button>
-        `).join('')}
-      </div>
-
-      <!-- Texto Áureo em Destaque -->
-      <blockquote class="ebd-verse-hero">
-        <small>Texto Áureo · ${escapeHtml(reading?.[1] || devotional.reference)}</small>
-        <p>${escapeHtml(devotional.verse)}</p>
-        <div class="ebd-verse-footer">
-          <span>${escapeHtml(devotional.reference)}</span>
-          ${passageRoute ? `<a class="ebd-bible-jump" href="/#bible:${passageRoute}">${icon('book')} Abrir na Bíblia</a>` : ''}
-        </div>
-      </blockquote>
-
-      <!-- 1. Contexto da Revista -->
-      <section class="ebd-article-card">
-        <h3>${icon('book')} 1. Contexto da Revista (Lição ${devotional.lesson})</h3>
-        <p>${escapeHtml(devotional.text)}</p>
-        <p>${escapeHtml(daily.context)}</p>
-      </section>
-
-      <!-- Palavra-Chave / Exegese -->
-      <section class="ebd-keyword-card">
-        <div class="ebd-kw-head">
-          <small>Palavra-Chave do Estudo</small>
-          <span>${escapeHtml(keyword.lang)}</span>
-        </div>
-        <strong>${escapeHtml(keyword.term)}</strong>
-        <p>${escapeHtml(keyword.meaning)}</p>
-      </section>
-
-      <!-- 2. Reflexão Profunda -->
-      <section class="ebd-article-card">
-        <h3>${icon('heart')} 2. Reflexão para a Sua Semana</h3>
-        <p>${escapeHtml(detail.reflection)}</p>
-        <p>${escapeHtml(daily.reflection)}</p>
-      </section>
-
-      <!-- Capítulo Bíblico Completo (Expansível) -->
-      <details class="ebd-chapter-accordion">
-        <summary>
-          <span>${icon('book')} Ler capítulo completo (${escapeHtml(reading?.[1] || devotional.reference)})</span>
-          <b>Abrir</b>
-        </summary>
-        <div class="devotional-chapter-content" data-full-chapter>
-          <p class="devotional-chapter-loading">Carregando o capítulo completo...</p>
-        </div>
-      </details>
-
-      <!-- 3. Meditação & Anotação Pessoal -->
-      <section class="ebd-meditation-card">
-        <h3>${icon('award')} 3. Meditação &amp; Anotação Pessoal</h3>
-        <ol class="ebd-med-list">
-          ${daily.questions.map((q) => `<li>${escapeHtml(q)}</li>`).join('')}
-        </ol>
-        <div class="ebd-journal-box">
-          <label for="devotional-note-${devotional.lesson}">Anotação de ${escapeHtml(state.displayName)} (salva neste aparelho)</label>
-          <textarea id="devotional-note-${devotional.lesson}" data-devotional-note data-note-key="${noteKey}" maxlength="1200" placeholder="Escreva o que Deus falou com você nesta lição...">${escapeHtml(readDevotionalNote(devotional.lesson))}</textarea>
-          <small data-devotional-note-status>Salvo automaticamente neste aparelho</small>
-        </div>
-      </section>
-
-      <!-- 4. Desafio Prático -->
-      <section class="ebd-challenge-card">
-        <small>4. Desafio Prático de Hoje</small>
-        <p>${escapeHtml(devotional.practice)}</p>
-      </section>
-
-      <!-- 5. Oração Guiada -->
-      <section class="ebd-prayer-card">
-        <small>5. Oração Guiada do Dia</small>
-        <p>“${escapeHtml(daily.prayer)}”</p>
-      </section>
-
-      <!-- CTA para o Questionário -->
-      <button class="ebd-cta-red-full" type="button" data-open-question>
-        <span>Concluir Leitura e Responder Questionário · +${POINTS_PER_QUESTION} PTS</span>
-        ${icon('arrow')}
-      </button>
+    <article class="quiz-card glorify-shell font-${prefs.fontSize} fade-in">
+      ${renderStoryHeader(state, devotional, prefs)}
+      ${stepBody}
     </article>
   `;
 
-  // Bind font size toggle
-  stage.querySelector('[data-cycle-font]').addEventListener('click', () => {
+  // Top bar bindings (step jump, font size, change lesson)
+  stage.querySelectorAll('[data-jump-step]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.step = Number(btn.dataset.jumpStep);
+      state.selected = null;
+      state.answered = false;
+      renderGlorifyStep(root, state);
+    });
+  });
+
+  stage.querySelector('[data-cycle-font]')?.addEventListener('click', () => {
     const order = ['sm', 'md', 'lg'];
     const next = order[(order.indexOf(readReaderPrefs().fontSize) + 1) % order.length];
     writeReaderPrefs({ fontSize: next });
-    renderDevotional(root, state);
+    renderGlorifyStep(root, state);
   });
 
-  // Bind speech rate toggle
-  stage.querySelector('[data-cycle-rate]').addEventListener('click', () => {
-    const rates = [1, 1.25, 1.5];
-    const curr = readReaderPrefs().speechRate;
-    const next = rates[(rates.indexOf(curr) + 1) % rates.length];
-    writeReaderPrefs({ speechRate: next });
-    renderDevotional(root, state);
-  });
+  stage.querySelector('[data-change-lesson]')?.addEventListener('click', () => showIntro(root, devotional.lesson));
 
-  // Bind guided Web Speech narration
-  const audioCard = stage.querySelector('[data-audio-card]');
-  const playBtn = stage.querySelector('[data-toggle-audio]');
-  const playIcon = stage.querySelector('[data-play-icon]');
-  const audioStatus = stage.querySelector('[data-audio-status]');
-  const scrubFill = stage.querySelector('[data-scrub-fill]');
-  let isSpeaking = false;
-
-  playBtn.addEventListener('click', () => {
-    if (!('speechSynthesis' in window)) {
-      audioStatus.textContent = 'Áudio indisponível neste navegador';
-      return;
+  stage.querySelector('[data-prev-step]')?.addEventListener('click', () => {
+    if (state.step > 0) {
+      state.step -= 1;
+      renderGlorifyStep(root, state);
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (isSpeaking) {
-      stopNarration();
-      isSpeaking = false;
-      audioCard.classList.remove('is-playing');
-      playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
-      audioStatus.textContent = 'Pausado';
-      return;
+  });
+
+  stage.querySelector('[data-next-step]')?.addEventListener('click', () => {
+    if (state.step < 5) {
+      state.step += 1;
+      state.selected = null;
+      state.answered = false;
+      renderGlorifyStep(root, state);
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    const narrationText = [
-      `Lição ${devotional.lesson}. ${devotional.title}.`,
-      `Texto áureo: ${devotional.verse}.`,
-      devotional.text,
-      `Palavra-chave: ${keyword.term}. ${keyword.meaning}.`,
-      detail.reflection,
-      `Desafio de hoje: ${devotional.practice}.`,
-      `Oração do dia: ${daily.prayer}`,
-    ].join(' ');
-
-    stopNarration();
-    const utter = new SpeechSynthesisUtterance(narrationText);
-    utter.lang = 'pt-BR';
-    utter.rate = readReaderPrefs().speechRate;
-    utter.onstart = () => {
-      isSpeaking = true;
-      audioCard.classList.add('is-playing');
-      playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
-      audioStatus.textContent = 'Reproduzindo narração...';
-    };
-    utter.onboundary = (ev) => {
-      if (narrationText.length > 0 && scrubFill) {
-        const pct = Math.min(100, Math.round((ev.charIndex / narrationText.length) * 100));
-        scrubFill.style.width = `${pct}%`;
-      }
-    };
-    utter.onend = () => {
-      isSpeaking = false;
-      audioCard.classList.remove('is-playing');
-      playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
-      audioStatus.textContent = 'Narração concluída';
-      if (scrubFill) scrubFill.style.width = '100%';
-    };
-    window.speechSynthesis.speak(utter);
   });
 
-  // Bind note autosave
-  const note = stage.querySelector('[data-devotional-note]');
-  const noteStatus = stage.querySelector('[data-devotional-note-status]');
-  note.addEventListener('input', () => {
-    writeDevotionalNote(devotional.lesson, note.value);
-    noteStatus.textContent = 'Anotação salva neste aparelho';
-  });
-
-  // Bind weekday selector
-  stage.querySelectorAll('[data-reading-day]').forEach((button) => {
-    button.addEventListener('click', () => {
-      state.readingDay = Number(button.dataset.readingDay);
-      renderDevotional(root, state);
-    });
-  });
-
-  stage.querySelector('[data-change-lesson]').addEventListener('click', () => showIntro(root, devotional.lesson));
-
-  loadFullChapter(stage.querySelector('[data-full-chapter]'), reading);
-
-  stage.querySelector('[data-open-question]').addEventListener('click', () => {
-    stopNarration();
-    state.selected = null;
-    state.answered = false;
-    renderQuestion(root, state);
-    stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-}
-
-function renderQuestion(root, state) {
-  const question = QUESTIONS[state.index];
-  const stage = root.querySelector('[data-quiz-stage]');
-
-  stage.innerHTML = `
-    <article class="quiz-card quiz-question-card ebd-quiz-pro">
-      <div class="ebd-quiz-top">
-        <span class="ebd-dev-pill">Questionário · Lição ${question.lesson}</span>
-        <strong>+${POINTS_PER_QUESTION} PTS</strong>
-      </div>
-      <div class="ebd-quiz-feedback" data-quiz-feedback hidden></div>
-      <div class="ebd-quiz-qbox">
-        <small>Fixação do Devocional de Hoje</small>
-        <h2>${escapeHtml(question.text)}</h2>
-      </div>
-      <div class="ebd-quiz-options" role="radiogroup" aria-label="Alternativas">
-        ${question.options.map((option, index) => `
-          <button class="ebd-quiz-opt" type="button" role="radio" aria-checked="false" data-option="${index}">
-            <span class="ebd-opt-ltr">${String.fromCharCode(65 + index)}</span>
-            <span class="ebd-opt-txt">${escapeHtml(option)}</span>
-            <span class="ebd-opt-tag" hidden>+${POINTS_PER_QUESTION} PTS</span>
-          </button>
-        `).join('')}
-      </div>
-      <button class="ebd-cta-red-full" type="button" data-finish-ofensiva disabled>
-        <span>Registrar Minha Ofensiva</span>
-        ${icon('arrow')}
-      </button>
-    </article>
-  `;
-
-  const finishBtn = stage.querySelector('[data-finish-ofensiva]');
-  const feedbackEl = stage.querySelector('[data-quiz-feedback]');
-  const optButtons = [...stage.querySelectorAll('[data-option]')];
-
-  optButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (state.answered) return;
-      state.selected = Number(button.dataset.option);
-      state.answered = true;
-      const isCorrect = state.selected === question.answer;
-
-      optButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === question.answer) {
-          btn.classList.add('is-correct');
-          btn.querySelector('.ebd-opt-ltr').textContent = '✓';
-          if (isCorrect) btn.querySelector('.ebd-opt-tag').hidden = false;
-        } else if (idx === state.selected && !isCorrect) {
-          btn.classList.add('is-wrong');
-        }
+  // Step 2 bindings: weekday selector + full Bible chapter
+  if (state.step === 1) {
+    stage.querySelectorAll('[data-reading-day]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.readingDay = Number(btn.dataset.readingDay);
+        renderGlorifyStep(root, state);
       });
-
-      feedbackEl.hidden = false;
-      feedbackEl.className = `ebd-quiz-feedback ${isCorrect ? 'is-ok' : 'is-info'}`;
-      feedbackEl.textContent = isCorrect
-        ? `Resposta correta! +${POINTS_PER_QUESTION} pontos garantidos para o ranking.`
-        : 'Boa tentativa! Veja a resposta destacada em verde e registre sua ofensiva de hoje.';
-
-      finishBtn.disabled = false;
     });
-  });
+    loadFullChapter(stage.querySelector('[data-full-chapter]'), reading);
+  }
 
-  finishBtn.addEventListener('click', () => completeLessonAndShowStreak(root, state, state.selected === question.answer));
+  // Step 3 bindings: guided audio & speed
+  if (state.step === 2) {
+    stage.querySelector('[data-cycle-rate]')?.addEventListener('click', () => {
+      const rates = [1, 1.25, 1.5];
+      const next = rates[(rates.indexOf(readReaderPrefs().speechRate) + 1) % rates.length];
+      writeReaderPrefs({ speechRate: next });
+      renderGlorifyStep(root, state);
+    });
+    const audioCard = stage.querySelector('[data-audio-card]');
+    const playBtn = stage.querySelector('[data-toggle-audio]');
+    const playIcon = stage.querySelector('[data-play-icon]');
+    const audioStatus = stage.querySelector('[data-audio-status]');
+    const scrubFill = stage.querySelector('[data-scrub-fill]');
+    let isPlaying = false;
+
+    playBtn?.addEventListener('click', () => {
+      if (isPlaying) {
+        stopNarration();
+        isPlaying = false;
+        audioCard.classList.remove('is-playing');
+        playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        audioStatus.textContent = 'Pausado';
+        return;
+      }
+      const text = [
+        `Lição ${devotional.lesson}. ${devotional.title}.`,
+        devotional.text,
+        `Palavra-chave: ${keyword.term}. ${keyword.meaning}.`,
+        detail.reflection,
+      ].join(' ');
+      speakText(text, readReaderPrefs().speechRate, {
+        onUnsupported: () => { audioStatus.textContent = 'Áudio indisponível neste navegador'; },
+        onStart: () => {
+          isPlaying = true;
+          audioCard.classList.add('is-playing');
+          playIcon.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+          audioStatus.textContent = 'Reproduzindo narração...';
+        },
+        onProgress: (pct) => { if (scrubFill) scrubFill.style.width = `${pct}%`; },
+        onEnd: () => {
+          isPlaying = false;
+          audioCard.classList.remove('is-playing');
+          playIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+          audioStatus.textContent = 'Narração concluída';
+          if (scrubFill) scrubFill.style.width = '100%';
+        },
+      });
+    });
+  }
+
+  // Step 4 bindings: journal autosave
+  if (state.step === 3) {
+    const note = stage.querySelector('[data-devotional-note]');
+    const noteStatus = stage.querySelector('[data-devotional-note-status]');
+    note?.addEventListener('input', () => {
+      writeDevotionalNote(devotional.lesson, note.value);
+      noteStatus.textContent = 'Anotação salva neste aparelho';
+    });
+  }
+
+  // Step 5 bindings: prayer narration
+  if (state.step === 4) {
+    const btn = stage.querySelector('[data-toggle-prayer-audio]');
+    const lbl = stage.querySelector('[data-prayer-audio-label]');
+    const ico = stage.querySelector('[data-prayer-icon]');
+    let playing = false;
+    btn?.addEventListener('click', () => {
+      if (playing) {
+        stopNarration();
+        playing = false;
+        lbl.textContent = 'Ouvir oração guiada';
+        ico.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        return;
+      }
+      speakText(`Oração do dia. ${daily.prayer}`, readReaderPrefs().speechRate, {
+        onUnsupported: () => { lbl.textContent = 'Áudio indisponível neste navegador'; },
+        onStart: () => {
+          playing = true;
+          lbl.textContent = 'Pausar oração';
+          ico.innerHTML = '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+        },
+        onEnd: () => {
+          playing = false;
+          lbl.textContent = 'Ouvir oração novamente';
+          ico.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+        },
+      });
+    });
+  }
+
+  // Step 6 bindings: quiz
+  if (state.step === 5) {
+    const question = QUESTIONS[state.index];
+    const finishBtn = stage.querySelector('[data-finish-ofensiva]');
+    const feedbackEl = stage.querySelector('[data-quiz-feedback]');
+    const optButtons = [...stage.querySelectorAll('[data-option]')];
+
+    optButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (state.answered) return;
+        state.selected = Number(button.dataset.option);
+        state.answered = true;
+        const isCorrect = state.selected === question.answer;
+
+        optButtons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === question.answer) {
+            btn.classList.add('is-correct');
+            btn.querySelector('.ebd-opt-ltr').textContent = '✓';
+            if (isCorrect) btn.querySelector('.ebd-opt-tag').hidden = false;
+          } else if (idx === state.selected && !isCorrect) {
+            btn.classList.add('is-wrong');
+          }
+        });
+
+        feedbackEl.hidden = false;
+        feedbackEl.className = `ebd-quiz-feedback ${isCorrect ? 'is-ok' : 'is-info'}`;
+        feedbackEl.textContent = isCorrect
+          ? `Resposta correta! +${POINTS_PER_QUESTION} pontos garantidos para o ranking.`
+          : 'Boa tentativa! Veja a resposta destacada em verde e registre sua ofensiva de hoje.';
+
+        finishBtn.disabled = false;
+      });
+    });
+
+    finishBtn?.addEventListener('click', () => completeLessonAndShowStreak(root, state, state.selected === question.answer));
+  }
 }
 
 async function completeLessonAndShowStreak(root, state, isCorrect) {
@@ -756,7 +876,7 @@ async function completeLessonAndShowStreak(root, state, isCorrect) {
   const headerStreak = root.querySelector('[data-header-streak]');
   if (headerStreak) headerStreak.textContent = `${streak.streak} ${streak.streak === 1 ? 'dia' : 'dias'} de ofensiva`;
 
-  const earnedPoints = isCorrect ? POINTS_PER_QUESTION : 10; // 50 pts for right answer, 10 pts participation
+  const earnedPoints = isCorrect ? POINTS_PER_QUESTION : 10;
   const participantId = slugify(state.displayName);
   const existing = latestMergedScores.find((item) => item.participantId === participantId);
   const previousScore = Number(existing?.score || 0);
@@ -779,20 +899,20 @@ async function completeLessonAndShowStreak(root, state, isCorrect) {
 
   try {
     await saveQuizScore(entry);
-  } catch {
-    // Continua salvo localmente caso offline.
-  }
+  } catch { /* offline fallback */ }
 }
 
 function renderStreakCelebration(root, state, streak, earnedPoints, entry) {
   const stage = root.querySelector('[data-quiz-stage]');
+  const devotional = DEVOTIONALS[state.index];
   const position = latestMergedScores.findIndex((i) => i.participantId === entry.participantId) + 1;
+  const shareText = `Concluí meu devocional da EBD hoje (${streak.streak} ${streak.streak === 1 ? 'dia' : 'dias'} de ofensiva) na Pasta de Hinos Mocidade Zuriel!\n\n${devotional.verse}\n${location.origin}${location.pathname}#ebd`;
 
   stage.innerHTML = `
     <article class="quiz-card ebd-lucis-card fade-in">
       <div class="ebd-lucis-brand">
         <strong>ZURIEL</strong>
-        <small>Constância Diária · EBD</small>
+        <small>Rotina Concluída · EBD</small>
       </div>
 
       <div class="ebd-lucis-emblem" aria-hidden="true">
@@ -844,6 +964,7 @@ function renderStreakCelebration(root, state, streak, earnedPoints, entry) {
 
       <div class="ebd-lucis-actions">
         <button class="ebd-cta-red-full" type="button" data-scroll-ranking>Ver Ranking Geral do Mês ${icon('arrow')}</button>
+        <a class="glorify-share-btn" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">${icon('whatsapp')} Compartilhar Versículo do Dia</a>
         <button class="ebd-link-plain" type="button" data-back-intro>Escolher outra lição</button>
       </div>
     </article>
